@@ -79,6 +79,13 @@ section{padding:clamp(56px,10vh,112px) 0 0}
 .quotes p.src a{text-decoration:none}
 .quotes p.src a:hover{text-decoration:underline;text-underline-offset:.3em}
 
+/* listen */
+.listen{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.listen iframe{display:block;width:100%;max-width:520px;height:472px;border:0}
+.svc{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0;padding:0;list-style:none}
+.svc a{display:inline-block;padding:8px 0;font-weight:500;font-size:.875rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(246,239,228,.4)}
+.svc a:hover{border-bottom-color:var(--thread)}
+
 /* video: a still until clicked, then the player */
 .vids{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3vw,36px)}
 @media (min-width:760px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -184,6 +191,20 @@ fbq('init','1205783823891350');fbq('track','PageView');
     </div>
   </section>
 
+  <section id="listen" aria-labelledby="listen-h">
+    <div class="wrap grid">
+      <h2 class="eyebrow" id="listen-h">Listen</h2>
+      <div class="listen">
+        <iframe title="North Node by Natalie &amp; Brittany Haas, on Bandcamp" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=571412498/size=large/bgcol=0f1728/linkcol=ddcba2/tracklist=true/artwork=small/transparent=true/" seamless></iframe>
+        <ul class="svc">
+          <li><a href="https://open.spotify.com/album/5TZgPRIK5ouWBJQhntTmTZ" rel="noopener">Spotify</a></li>
+          <li><a href="https://music.apple.com/us/album/north-node/6770685218" rel="noopener">Apple Music</a></li>
+          <li><a href="https://brittanyhaas.bandcamp.com/album/north-node" rel="noopener">Bandcamp</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="watch" aria-labelledby="watch-h">
     <div class="wrap grid">
       <h2 class="eyebrow" id="watch-h">Watch</h2>
@@ -206,7 +227,7 @@ fbq('init','1205783823891350');fbq('track','PageView');
       <dl class="facts">
         <div><dt>Lineup</dt><dd>Duo. Natalie Haas, cello. Brittany Haas, fiddle.</dd></div>
         <div><dt>On stage</dt><dd>Two monitors, two vocal mics on boom stands, two extra XLR lines with phantom power for their own instrument mics, a piano bench or armless chair, and an armless chair. Twenty minutes to set up and soundcheck.</dd></div>
-        <div><dt>Materials</dt><dd>Full tech rider, stage plot and press photos on request.</dd></div>
+        <div><dt>Materials</dt><dd><a href="haas-tech-rider.pdf" download>Tech rider and stage plot</a> (PDF). Press photos on request.</dd></div>
         <div><dt>Follow</dt><dd><a href="https://www.instagram.com/natalieandbrittanyhaas/" rel="noopener">Instagram</a></dd></div>
       </dl>
     </div>
@@ -216,7 +237,8 @@ fbq('init','1205783823891350');fbq('track','PageView');
     <div class="wrap">
       <p class="eyebrow">Booking</p>
       <h2 id="book-h">Bring Natalie &amp; Brittany Haas to your stage</h2>
-      <a class="btn" href="mailto:clay@hometeammgmt.org?subject=Natalie%20%26%20Brittany%20Haas">Write to us</a>
+      <a class="btn" href="mailto:haasduomgmt@gmail.com?subject=Booking%20Natalie%20%26%20Brittany%20Haas">Write to us</a>
+      <p class="fine">haasduomgmt@gmail.com</p>
     </div>
   </section>
 </main>

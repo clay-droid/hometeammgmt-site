@@ -249,6 +249,8 @@ h1{margin:clamp(12px,1.8vh,18px) 0 0;font-family:var(--serif);font-weight:400;fo
 /* ---------- listen: the player takes one column and the services the other, on the same two columns as the videos.
    Bandcamp paints its player gray and will not take our color, so it is kept to a column, never the full width. ---------- */
 .listen iframe{display:block;width:100%;height:472px;border:0}
+/* Bandcamp will not recolor its player; luminosity keeps its lightness and takes the hue of the indigo behind it */
+.listen iframe{mix-blend-mode:luminosity}
 .svc{list-style:none;margin:10px 0 0;padding:0}
 .svc a{display:block;padding:16px 0;font-weight:500;font-size:.875rem;line-height:1.2;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--rule);transition:border-color .25s ease}
 .svc a:hover,.svc a:focus-visible{border-bottom-color:var(--thread)}

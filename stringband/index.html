@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>American Patchwork Stringband · Home Team</title>
+<meta name="description" content="American Patchwork Stringband, the all-acoustic trio from the American Patchwork Quartet world: Fabiola Méndez, Harini Raghavan and Clay Ross. Residencies, workshops and performances. Video, programs and materials for presenters. Represented by The Kurland Agency. Managed by Home Team.">
+<meta property="og:title" content="American Patchwork Stringband">
+<meta property="og:description" content="The all-acoustic trio from the American Patchwork Quartet world. Residencies, workshops and performances. Represented by The Kurland Agency. Managed by Home Team.">
+<meta property="og:image" content="https://hometeammgmt.org/stringband/stringband-trio-andrew-barrett-watson.jpg">
+<meta name="theme-color" content="#0F1728">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../icon-small.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- the same font request as the homepage, character for character, so a visitor coming from there already has it -->
+<link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;1,400&family=Instrument+Serif:ital@0;1&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+<script>
+/* Decided before first paint: the X rows stitch across as they come into view, unless motion is not welcome. */
+(function(){try{
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if('IntersectionObserver' in window)document.documentElement.className+=' rows';
+}catch(e){}})();
+</script>
+<style>
+:root{
+  /* the homepage's palette, unchanged */
+  --ink:#0F1728;      /* the cloth in shade; the page under everything */
+  --thread:#F6EFE4;   /* cream thread: logo and main type */
+  --soft:#D9D4C7;     /* labels */
+  --sand:#DDCBA2;     /* credentials, regions, sources: the one warm note */
+  --blue:#7E92BF;     /* indigo thread for the X rows */
+  --rule:rgba(126,146,191,.28);
+  --serif:"Baskervville","Baskerville","Libre Baskerville","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --quote:"Instrument Serif","Baskervville","Baskerville",Georgia,serif;
+  --sans:"Libre Franklin","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --gap:clamp(24px,3.6vw,56px);   /* the one gutter: every column on the page is cut from the same twelve */
+  --lead:clamp(28px,4.4vh,46px);  /* from an X row down to whatever it opens: the same drop in every section */
+  --xrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 0 24 12'%3E%3Cpath d='M1 1l10 10M11 1L1 11' fill='none' stroke='%237E92BF' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  --weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .62' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.27 0 0 0 .365 .27 0 0 0 .365 .27 0 0 0 .365 0 0 0 0 1' result='a'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62 .012' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.27 0 0 0 .365 .27 0 0 0 .365 .27 0 0 0 .365 0 0 0 0 1'/%3E%3CfeComposite in2='a' operator='arithmetic' k2='.5' k3='.5'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23w)'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--thread);font-family:var(--sans);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--thread);outline-offset:5px;border-radius:2px}
+::selection{background:#34549A;color:#fff}
+.skip{position:absolute;left:16px;top:-80px;z-index:10;padding:12px 18px;background:var(--thread);color:var(--ink);font-weight:500;text-decoration:none}
+.skip:focus{top:16px}
+
+/* ---------- the cloth: the homepage's, lying behind the first screen ---------- */
+.page{position:relative;isolation:isolate;overflow:hidden;background:var(--ink)}
+@supports (background-blend-mode:overlay){
+  /* below the cloth the weave is blended once into the flat color, so the still sections cost nothing */
+  .page{background:linear-gradient(rgba(15,23,40,.3),rgba(15,23,40,.3)),var(--weave),var(--ink);background-blend-mode:normal,overlay,normal}
+}
+.cloth{
+  position:absolute;left:0;right:0;top:0;height:clamp(760px,118vh,1080px);z-index:-1;pointer-events:none;
+  /* what you see with no WebGL and no script: the same light, held still */
+  background:
+    radial-gradient(75% 62% at 10% 4%,#2B467F 0%,rgba(43,70,127,0) 68%),
+    radial-gradient(60% 55% at 96% 38%,#1E3157 0%,rgba(30,49,87,0) 70%),
+    linear-gradient(168deg,#16233C 0%,#0E1626 72%);
+  -webkit-mask-image:linear-gradient(#000 58%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(#000 58%,rgba(0,0,0,0) 100%);
+}
+.cloth canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease}
+.cloth.on canvas{opacity:1}
+@supports (mix-blend-mode:overlay){
+  .cloth::after{content:"";position:absolute;inset:0;background:var(--weave);mix-blend-mode:overlay}
+}
+
+/* ---------- shared pieces ---------- */
+.wrap{max-width:1228px;margin:0 auto;padding:0 clamp(24px,5vw,56px)}
+.eyebrow{margin:0;font-family:var(--sans);font-weight:500;font-size:.9375rem;line-height:1.2;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.xrow{height:9px;margin:0 -4.5px;background:var(--xrow) 0 50%/18px 9px space no-repeat;opacity:.8}
+.rows .xrow{clip-path:inset(0 100% 0 0)}
+.rows .xrow.in{clip-path:inset(0 0 0 0);transition:clip-path .8s linear}
+/* one seam opens every section: label, a row of stitches, then the content */
+section{padding-top:clamp(72px,12vh,132px);scroll-margin-top:calc(-1 * clamp(28px,6vh,64px))}   /* a jump lands with the label near the top, not a screen of space above it */
+.head .xrow{margin-top:clamp(14px,2vh,20px)}
+.wrap>.body{margin-top:var(--lead)}
+.small{font-weight:500;font-size:clamp(.8125rem,1.05vw,.9375rem);line-height:1.6;letter-spacing:.18em;text-transform:uppercase}
+.small cite,.small i{font-style:italic}
+.grow{background:linear-gradient(currentColor,currentColor) 0 calc(100% - 9px)/0 1px no-repeat;transition:background-size .3s ease}
+a.grow:hover,a.grow:focus-visible,a:hover .grow,a:focus-visible .grow{background-size:calc(100% - .2em) 1px}
+
+/* ---------- top bar ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;padding-top:clamp(18px,3vh,30px);padding-bottom:clamp(18px,3vh,30px)}
+.top__logo{display:block;flex:none;width:clamp(164px,15vw,212px);line-height:0}   /* the small cut, inside its 160 to 299 px range */
+.top__logo img{width:100%;height:auto}
+.top nav{display:flex;gap:0 clamp(18px,2.4vw,34px);margin-right:-.2em}
+.top nav a{padding:13px 0;font-weight:500;font-size:.875rem;line-height:1.2;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+@media (max-width:619px){.top nav a.wide{display:none}}   /* a phone keeps the one link its first screen does not already answer; the logo is the way home */
+@media (max-width:359px){.top nav{display:none}}           /* the logo may not go under 160 px, so on the narrowest phones it stands alone */
+
+/* ---------- hero: who, what, proof, the photo, and who to write to, in one screen ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(22px,3.4vh,30px);padding-top:clamp(26px,6vh,60px)}
+h1{margin:clamp(12px,1.8vh,18px) 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(2.75rem,5vw,4.375rem);line-height:1.03;letter-spacing:-.016em;text-wrap:balance;font-variant-numeric:lining-nums}
+.cred{margin:clamp(14px,2vh,22px) 0 0;color:var(--sand);text-wrap:balance}
+.cred cite{white-space:nowrap}
+@media (max-width:480px),(min-width:900px) and (max-width:1079px){.cred--long{font-size:.75rem;letter-spacing:.15em}}   /* a long credential line still breaks at its comma in a narrow column */
+.hero__photo{position:relative;margin:0}
+.hero__photo img{display:block;width:100%;height:auto;background:#16233C;box-shadow:0 30px 60px -30px rgba(3,7,16,.85)}
+.hero__photo figcaption,.credit{margin:10px 0 0;font-size:.8125rem;line-height:1.4;letter-spacing:.04em;color:var(--soft)}
+.contact{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.contact__label{font-weight:500;font-size:.8125rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.contact a{font-family:var(--serif);font-size:clamp(1.3125rem,1.75vw,1.5rem);line-height:1.2;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:rgba(246,239,228,.42);transition:text-decoration-color .25s ease}
+.contact a:hover{text-decoration-color:currentColor}
+@media (min-width:900px){
+  .hero{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:1fr auto;column-gap:var(--gap);row-gap:clamp(26px,4.4vh,40px);align-items:end;padding-bottom:28px}
+  .hero__text{grid-column:1/6;grid-row:1}
+  .hero__act{grid-column:1/6;grid-row:2}   /* the booking line sits on the photo's bottom edge */
+  .hero__photo{grid-column:6/13;grid-row:1/3}
+  .hero--portrait .hero__text,.hero--portrait .hero__act{grid-column:1/8}
+  .hero--portrait .hero__photo{grid-column:8/13}
+  .hero__photo figcaption{position:absolute;right:0;top:100%}
+}
+@media (max-width:899px){
+  /* a tall photo would push everything else off a phone's first screen */
+  .hero--portrait .hero__photo img{aspect-ratio:4/5;object-fit:cover;object-position:var(--focus,50% 25%)}
+}
+
+/* ---------- pull quote ---------- */
+.pull{margin:0 auto;padding-top:clamp(60px,11vh,116px);text-align:center}
+.pull blockquote{margin:0 auto;max-width:17em;font-family:var(--quote);font-style:italic;font-size:clamp(2.125rem,4.7vw,4rem);line-height:1.08;letter-spacing:.003em;text-wrap:balance}
+.pull figcaption{margin-top:clamp(16px,2.4vh,24px);color:var(--sand)}
+.pull a,.press a{text-decoration:none}
+.pull a:hover,.press a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+
+/* ---------- watch: a still until asked, then the player ---------- */
+.vids{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(30px,4.4vh,44px) var(--gap)}
+@media (min-width:760px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.vid:only-child{grid-column:1/-1}}
+.vid{margin:0}
+.vid__play{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0B1220}
+.vid__play img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.vid__play::after{content:"";position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border:1px solid var(--thread);border-radius:50%;background:rgba(15,23,40,.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23F6EFE4'/%3E%3C/svg%3E") 55% 50%/30px no-repeat;transition:background-color .3s ease}
+@media (hover:hover){.vid__play:hover img{transform:scale(1.025)}.vid__play:hover::after{background-color:rgba(15,23,40,.78)}}
+.vid__play:focus-visible{outline-offset:3px}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#0B1220}
+.vid figcaption{margin-top:14px;font-size:.9375rem;line-height:1.5;color:var(--soft)}
+.vid figcaption b{font-weight:500;color:var(--thread)}
+
+/* ---------- tour and availability: one row per date or window, the whole row is the link ---------- */
+.dates{list-style:none;margin:var(--lead) 0 0;padding:0}
+.dates li+li{border-top:1px solid var(--rule)}
+.dates a{display:grid;grid-template-columns:minmax(0,1fr);align-items:baseline;gap:10px var(--gap);padding:clamp(20px,2.7vw,30px) 0;text-decoration:none}
+.when{font-family:var(--serif);font-size:clamp(1.625rem,3.1vw,2.5rem);line-height:1.12;letter-spacing:-.008em;font-variant-numeric:lining-nums;text-wrap:balance;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+.where{color:var(--sand)}
+.ask{flex:none;padding:6px 0;margin:-6px -.18em -6px 0;background-position:0 calc(100% - 2px)}
+@media (min-width:900px){
+  .dates a{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .when{grid-column:span 8}
+  .meta{grid-column:span 4}
+}
+@media (hover:hover){.dates a:hover .when{transform:translateX(.22em)}}
+.dates a:focus-visible{outline-offset:-2px}
+.dates li:first-child a{padding-top:0}                 /* the lead above is the first row's space */
+.dates:last-child li:last-child a{padding-bottom:0}    /* a list that ends its section (Tour) adds nothing to the gap below */
+.fine{margin:0;padding-top:clamp(18px,2.6vh,24px);border-top:1px solid var(--rule);color:var(--soft)}
+
+/* ---------- about ---------- */
+.bio p{margin:0;font-family:var(--serif);font-size:clamp(1.1875rem,1.55vw,1.375rem);line-height:1.52;font-variant-numeric:lining-nums;text-wrap:pretty}
+.bio p+p{margin-top:1em}
+@media (min-width:900px){.bio{columns:2;column-gap:var(--gap)}.bio p{break-inside:avoid}}
+
+/* ---------- photos: each row of pictures shares one height, whatever their shapes ---------- */
+.gallery{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(30px,4.4vh,44px) var(--gap)}
+.gallery li{flex:var(--r,1) 1 0%;min-width:0}
+.gallery a{display:block}
+.gallery img{display:block;width:100%;height:auto;background:#16233C}
+@media (min-width:700px){.gallery{flex-direction:row}}
+
+/* ---------- press ---------- */
+.press{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.press li{padding:clamp(22px,3.2vh,30px) 0}
+.press li:first-child{padding-top:0}
+.press li:last-child{padding-bottom:0}
+.press li+li{border-top:1px solid var(--rule)}
+.press blockquote{margin:0;font-family:var(--quote);font-style:italic;font-size:clamp(1.5rem,2.2vw,1.9375rem);line-height:1.2;text-wrap:pretty}
+.press .src{margin:14px 0 0;color:var(--sand)}
+@media (min-width:900px){
+  .press{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,6vh,56px) var(--gap)}
+  .press--two{grid-template-columns:repeat(2,minmax(0,1fr))}   /* for two or four quotes */
+  .press li,.press li:first-child{padding:0}
+  .press li+li{border-top:0}
+}
+
+/* ---------- for presenters ---------- */
+.facts{margin:var(--lead) 0 0}
+.facts>div{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:clamp(18px,2.6vh,24px) 0}
+.facts>div:first-child{padding-top:0}
+.facts>div:last-child{padding-bottom:0}
+.facts>div+div{border-top:1px solid var(--rule)}
+.facts dt{font-weight:500;font-size:.875rem;line-height:1.5;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);padding-top:.2em}
+.facts dd{margin:0;max-width:36em}
+.facts ul{list-style:none;margin:0;padding:0}
+.facts li+li{margin-top:.4em}
+.facts a{text-decoration-thickness:1px;text-underline-offset:.25em}
+@media (min-width:760px){.facts>div{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}.facts dt{grid-column:span 4}.facts dd{grid-column:span 8}}
+
+/* ---------- booking and footer: the homepage's own closing blocks ---------- */
+.book{padding-bottom:clamp(64px,11vh,120px);text-align:center}
+.book h2{margin:clamp(16px,2.4vh,24px) 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.2vw,3.75rem);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.btn{display:inline-block;margin-top:clamp(26px,4vh,40px);padding:17px 30px 17px calc(30px + .2em);border:1px solid var(--thread);font-weight:500;font-size:1rem;line-height:1.2;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background-color .25s ease,color .25s ease}
+.btn:hover,.btn:focus-visible{background:var(--thread);color:var(--ink)}
+.foot{padding:0 0 clamp(40px,7vh,72px)}
+.foot__in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:18px 48px;padding-top:clamp(30px,5vh,48px)}
+.foot p{margin:0}
+.foot a{text-decoration:none}
+.foot__name{display:block;font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2;color:var(--thread)}
+.foot__label{display:block;margin-top:8px;font-weight:500;font-size:.875rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.foot__mail{font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2}
+.foot__mail a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cloth canvas,.grow,.contact a,.vid__play img,.vid__play::after,.when,.btn,.svc a{transition:none}
+  .vid__play:hover img,.dates a:hover .when{transform:none}
+}
+/* ---------- listen: the player takes one column and the services the other, on the same two columns as the videos.
+   Bandcamp paints its player gray and will not take our color, so it is kept to a column, never the full width. ---------- */
+.listen iframe{display:block;width:100%;height:472px;border:0}
+/* Bandcamp will not recolor its player; luminosity keeps its lightness and takes the hue of the indigo behind it */
+.listen iframe{mix-blend-mode:luminosity}
+.svc{list-style:none;margin:10px 0 0;padding:0}
+.svc a{display:block;padding:16px 0;font-weight:500;font-size:.875rem;line-height:1.2;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--rule);transition:border-color .25s ease}
+.svc a:hover,.svc a:focus-visible{border-bottom-color:var(--thread)}
+@media (min-width:760px){
+  .listen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);align-items:start}
+  .svc{margin-top:0}
+  .svc li:first-child a{padding-top:0}   /* the first name sits level with the player's top edge */
+}
+
+/* ==========================================================================================
+   Added for the American Patchwork Stringband page. Everything above this line is the template's.
+   The first group is the American Patchwork Quartet page's own additions, rule for rule, so the
+   two sister pages cannot drift. The second group is the little this page needed of its own.
+   ========================================================================================== */
+
+/* ---------- hero: one sentence under the name (from the APQ page) ---------- */
+.hero .eyebrow{text-wrap:balance}
+.lede{margin:clamp(16px,2.4vh,24px) 0 0;max-width:19em;font-family:var(--serif);font-size:clamp(1.25rem,1.72vw,1.5rem);line-height:1.34;text-wrap:balance}
+.lede+.cred{margin-top:clamp(16px,2.2vh,22px)}
+.nb{white-space:nowrap}
+@media (max-width:899px){
+  /* on a phone the booking line comes before the photo, so who represents the trio is on the first screen */
+  .hero__act{order:2}
+  .hero__photo{order:3}
+}
+
+/* ---------- a quiet line under a block: one more link, never a second headline (from the APQ page) ---------- */
+.more{margin:clamp(22px,3.2vh,30px) 0 0;color:var(--soft)}
+.more a{color:var(--thread);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.5em;text-decoration-color:rgba(246,239,228,.42);transition:text-decoration-color .25s ease}
+.more a:hover,.more a:focus-visible{text-decoration-color:currentColor}
+
+/* ---------- programs: three columns, a name, a line of length or place, a few sentences (from the APQ page) ---------- */
+.progs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.progs>li{padding:clamp(24px,3.4vh,32px) 0}
+.progs>li:first-child{padding-top:0}
+.progs>li:last-child{padding-bottom:0}
+.progs>li+li{border-top:1px solid var(--rule)}
+.progs h3{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(1.625rem,2.3vw,2.0625rem);line-height:1.14;letter-spacing:-.008em;text-wrap:balance}
+.progs .len{margin:12px 0 0;color:var(--sand);text-wrap:balance}
+.progs .txt{margin:16px 0 0;max-width:34em;text-wrap:pretty}
+.progs .txt+.txt{margin-top:.8em}
+.progs a{text-decoration-thickness:1px;text-underline-offset:.25em}
+@media (min-width:900px){
+  .progs{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap)}
+  .progs>li,.progs>li:first-child,.progs>li:last-child{padding:0}
+  .progs>li+li{border-top:0}
+}
+
+/* ---------- the dl rows carry paragraphs on this page (from the APQ page) ---------- */
+.facts dd p{margin:0}
+.facts dd p+p{margin-top:.8em}
+
+/* ---------- booking: the address, then who represents and who manages (from the APQ page) ---------- */
+.book__lines{margin:clamp(18px,2.8vh,26px) 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;font-family:var(--serif);font-size:clamp(1.25rem,1.9vw,1.5rem);line-height:1.3;font-variant-numeric:lining-nums}
+.book__lines a{text-decoration:none}
+.book__lines a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+.book__note{margin:clamp(30px,5vh,48px) auto 0;max-width:33em;color:var(--soft);text-wrap:pretty}
+.book__note+.book__note{margin-top:.75em}
+.book__note a{color:var(--thread);text-decoration-thickness:1px;text-underline-offset:.25em}
+
+@media (prefers-reduced-motion:reduce){.more a{transition:none}}
+
+/* ---------- this page's own: a short list inside a program column, each item a name and a line ---------- */
+.acts{list-style:none;margin:16px 0 0;padding:0;max-width:34em}
+.acts li+li{margin-top:.85em}
+.acts b{display:block;font-weight:500}
+.acts span{display:block;color:var(--soft);text-wrap:pretty}
+
+/* ---------- the three players sit under the bio, in the same three columns as the programs ---------- */
+.people{margin-top:clamp(40px,6.4vh,64px)}
+
+/* ---------- a line under a block of quotes or a list, saying where it comes from ---------- */
+.fine a,.credit a{text-decoration-thickness:1px;text-underline-offset:.25em}
+.fine--after{margin-top:var(--lead)}
+
+/* ---------- a photo caption names everyone left to right, then the credit ---------- */
+.gallery .credit{max-width:38em;text-wrap:pretty}
+.gallery .credit b{font-weight:400;color:var(--thread)}
+.runs{list-style:none;margin:var(--lead) 0 0;padding:0}
+.run{display:grid;grid-template-columns:minmax(0,1fr);gap:18px var(--gap);padding:clamp(24px,3vw,34px) 0}
+.run:first-child{padding-top:0}
+.run+.run{border-top:1px solid var(--rule)}
+.run .when{display:block;margin:0;font-size:clamp(1.625rem,2.7vw,2.25rem)}
+.run .where{display:block;margin:10px 0 0}
+.run .ask{display:inline-block;margin:10px 0 0;padding:6px 0 10px}
+.stops{list-style:none;margin:0;padding:0}
+.stops li{display:grid;grid-template-columns:6.4em minmax(0,1fr);column-gap:16px;padding:.42em 0;line-height:1.4}
+.stops li:first-child{padding-top:.1em}
+.stops .day{padding-top:.26em;font-weight:500;font-size:.8125rem;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.stops .venue{grid-column:2;color:var(--soft)}
+  .run{grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
+  .stops{grid-column:span 7}
+  .stops li{grid-template-columns:6.4em 9.6em minmax(0,1fr)}
+  .stops .venue{grid-column:3}
+@media (min-width:900px){
+  .run{grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
+  .run__head{grid-column:span 5}
+  .stops{grid-column:span 7}
+  .stops li{grid-template-columns:6.4em 9.6em minmax(0,1fr)}
+  .stops .venue{grid-column:3}
+}
+.run .ask{color:var(--thread);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.5em;text-decoration-color:rgba(246,239,228,.42)}
+.run .when{font-family:var(--serif);line-height:1.12}
+.where{color:var(--sand)}
+</style>
+<!-- Meta pixel: APQ Landing Page dataset 1205783823891350 (same as the homepage) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1205783823891350');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1205783823891350&ev=PageView&noscript=1"></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<div class="cloth" id="cloth" aria-hidden="true"><canvas></canvas></div>
+
+<!-- BLOCK top bar. Required. On a phone only Materials shows, because the first screen already carries the booking line. -->
+<header class="wrap top">
+  <a class="top__logo" href="/" aria-label="Home Team, home"><img src="../hometeam-small-cream.svg" alt="HomeTeam" width="708" height="120"></a>
+  <nav aria-label="Main">
+    <a class="grow wide" href="/#artists">Artists</a>
+    <a class="grow wide" href="#programs">Programs</a>
+    <a class="grow" href="#materials">Materials</a>
+    <a class="grow wide" href="#booking">Booking</a>
+  </nav>
+</header>
+<!-- END top bar -->
+
+<main id="main">
+
+  <!-- BLOCK hero. Required: descriptor, name, the one-sentence description, photo with its credit, booking line.
+       The line under the description is what the trio is offered as, in that order. It is not a credential:
+       the trio has no Grammy nomination of its own, so none is claimed here. -->
+  <div class="wrap hero">
+    <div class="hero__text">
+      <p class="eyebrow">Three voices, cuatro, violin and guitar</p>
+      <h1>American Patchwork Stringband</h1>
+      <p class="lede">The all-acoustic trio from the American Patchwork Quartet world: Fabiola Méndez, Harini Raghavan and <span class="nb">Clay Ross.</span></p>
+      <p class="cred cred--long small"><span class="nb">Residencies,</span> <span class="nb">workshops,</span> <span class="nb">performances</span></p>
+    </div>
+    <figure class="hero__photo">
+      <img src="stringband-trio-andrew-barrett-watson.jpg" alt="Three seated musicians as black-and-white cutouts on cream paper with crayon stars and triangles: a woman playing a Puerto Rican cuatro, a woman playing violin and a man in a hat playing acoustic guitar" width="2000" height="1333" fetchpriority="high" decoding="async">
+      <figcaption>Photo: Andrew Barrett Watson</figcaption>
+    </figure>
+    <div class="hero__act">
+      <p class="contact"><span class="contact__label">Represented by The Kurland Agency</span> <a href="mailto:clay@hometeammgmt.org?subject=American%20Patchwork%20Stringband">clay@hometeammgmt.org</a></p>
+    </div>
+  </div>
+  <!-- END hero -->
+
+  <!-- BLOCK watch. Optional. One video or two. Each needs its YouTube id in three places: href, data-id, the two image addresses.
+       Two short films a presenter can watch in a minute and a half; the full songs are the line under them. -->
+  <section id="watch" aria-labelledby="watch-h">
+    <div class="wrap">
+      <div class="head"><h2 class="eyebrow" id="watch-h">Watch</h2><div class="xrow" aria-hidden="true"></div></div>
+      <div class="vids body">
+        <figure class="vid">
+          <a class="vid__play" href="https://www.youtube.com/watch?v=-c9l-A2v4ig" data-id="-c9l-A2v4ig" aria-label="Play American Patchwork Stringband in 39 seconds">
+            <img src="https://i.ytimg.com/vi/-c9l-A2v4ig/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/-c9l-A2v4ig/sddefault.jpg 640w, https://i.ytimg.com/vi/-c9l-A2v4ig/maxresdefault.jpg 1280w" sizes="(min-width:760px) 44vw, 92vw" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          </a>
+          <figcaption><b>The trio in 39 seconds</b>, live in Ogden, Utah</figcaption>
+        </figure>
+        <figure class="vid">
+          <a class="vid__play" href="https://www.youtube.com/watch?v=SYOpvjv4B6A" data-id="SYOpvjv4B6A" aria-label="Play A residency in 43 seconds">
+            <img src="https://i.ytimg.com/vi/SYOpvjv4B6A/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/SYOpvjv4B6A/sddefault.jpg 640w, https://i.ytimg.com/vi/SYOpvjv4B6A/maxresdefault.jpg 1280w" sizes="(min-width:760px) 44vw, 92vw" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          </a>
+          <figcaption><b>A residency in 43 seconds</b>, with Onstage Ogden and Weber State University</figcaption>
+        </figure>
+      </div>
+      <p class="more small">Full songs: <a href="https://www.youtube.com/watch?v=26DGlnoWnsc" rel="noopener">&ldquo;Born in the U.S.A.&rdquo;</a> and <a href="https://www.youtube.com/watch?v=0e7oWvSe5oI" rel="noopener">&ldquo;Mister Rabbit,&rdquo; live in one take</a></p>
+    </div>
+  </section>
+  <!-- END watch -->
+
+  <!-- BLOCK programs. Optional. Three at most: a name, a line of length or place, a few sentences.
+       These three are what the trio is offered as, in this order. Nothing else is listed.
+       The line under the list links to the sister act's page. -->
+  <section id="programs" aria-labelledby="prog-h">
+    <div class="wrap">
+      <div class="head"><h2 class="eyebrow" id="prog-h">Programs</h2><div class="xrow" aria-hidden="true"></div></div>
+      <ul class="progs body">
+        <li>
+          <h3>Residencies</h3>
+          <p class="len small">Modeled on two days in Ogden, Utah</p>
+          <p class="txt">The trio&rsquo;s first residency, on October&nbsp;12 and&nbsp;13, 2026, was presented by Onstage Ogden in partnership with Browning Presents: two workshops at Weber State University, a community concert and a concert for Onstage Ogden&rsquo;s supporters.</p>
+        </li>
+        <li>
+          <h3>Workshops</h3>
+          <p class="len small">60 minutes each</p>
+          <ul class="acts">
+            <li><b>What Is American Music?</b><span>A songwriting session for college classes. The trio plays an old Carter Family song, traces how it changed from singer to singer, then plays its own arrangement of a similar song and asks the students: is this still American music?</span></li>
+            <li><b>Record the Trio</b><span>A live recording workshop for college audio programs. Faculty and students set up a full session and record the trio. In Ogden the class recorded &ldquo;Born in the U.S.A.&rdquo;</span></li>
+          </ul>
+        </li>
+        <li>
+          <h3>Performances</h3>
+          <p class="len small">One 75-minute show or two 40-minute sets</p>
+          <p class="txt">Most of the set is old American songs and fiddle tunes, plus originals by Fabiola and Harini, with the stories behind the songs. It moves from &ldquo;Shady Grove&rdquo; and the Shaker song &ldquo;Simple Gifts&rdquo; to Fabiola&rsquo;s &ldquo;Canción de amor&rdquo; and Harini&rsquo;s &ldquo;Mango Showers.&rdquo;</p>
+          <p class="txt">For a community room there is Songs and Stories, a 60-minute concert and conversation with time for audience questions.</p>
+        </li>
+      </ul>
+      <p class="fine fine--after">American Patchwork Quartet, the four-piece band with bass and drums, has <a href="/apq/">its own page</a>.</p>
+    </div>
+  </section>
+  <!-- END programs -->
+
+  <!-- BLOCK from the residency. Optional. Two quotes, word for word as they stand on the trio's programs page,
+       with the same names and titles. The line under them says how the week was billed, because one quote uses that name. -->
+  <section id="hosts" aria-labelledby="hosts-h">
+    <div class="wrap">
+      <div class="head"><h2 class="eyebrow" id="hosts-h">From our hosts in Ogden</h2><div class="xrow" aria-hidden="true"></div></div>
+      <ul class="press press--two body">
+        <li><blockquote>&ldquo;...outreach and education and activities for the community, for students, for adults outside of the traditional theater experience. And this week American Patchwork Quartet with Fabiola Méndez was a really good example of that.&rdquo;</blockquote><p class="src small">James Fredrick, Executive Director, Onstage Ogden</p></li>
+        <li><blockquote>&ldquo;...it&rsquo;s a great opportunity for them to see how a recording session goes with a world-class musical group like this...&rdquo;</blockquote><p class="src small">Jennifer Jackson, Sound Production &amp; Recording Program, Weber State University</p></li>
+      </ul>
+      <p class="fine fine--after">Onstage Ogden presented the trio&rsquo;s October 2026 residency in partnership with Browning Presents, billed as American Patchwork Quartet with Fabiola Méndez. Both quotes are from <a href="https://www.youtube.com/watch?v=4xteEI25bU0" rel="noopener">Onstage Ogden&rsquo;s video of the week</a>.</p>
+    </div>
+  </section>
+  <!-- END from the residency -->
+
+  <!-- BLOCK tour. Optional. Public dates grouped into runs. Take a run out once it has been played. -->
+  <section id="tour" aria-labelledby="tour-h">
+    <div class="wrap">
+      <div class="head"><h2 class="eyebrow" id="tour-h">Tour</h2><div class="xrow" aria-hidden="true"></div></div>
+      <ul class="runs">
+        <li class="run">
+          <div class="run__head">
+            <p class="when">September&nbsp;19, 2027</p>
+            <span class="where small">Maryland</span>
+            <a class="ask small" href="mailto:clay@hometeammgmt.org?subject=American%20Patchwork%20Stringband%3A%20a%20date%20near%20September%2019%2C%202027%20%28Maryland%29">Ask about a date nearby</a>
+          </div>
+          <ul class="stops">
+            <li><span class="day">Sun Sep 19</span><span class="city">Baltimore, MD</span><span class="venue">Community Concerts at Second</span></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <!-- END tour -->
+
+  <!-- BLOCK about. Optional, though every act should have one. Two short paragraphs, then the players.
+       The Grammy nomination belongs to American Patchwork Quartet and the two wins to Clay Ross with Ranky Tanky.
+       Keep each credit attached to its owner, never to the trio. -->
+  <section id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="head"><h2 class="eyebrow" id="about-h">About</h2><div class="xrow" aria-hidden="true"></div></div>
+      <div class="bio body">
+        <p>American Patchwork Stringband is the acoustic side of the American Patchwork Quartet world: three voices, the Puerto Rican cuatro, guitar and violin. American Patchwork Quartet is a Grammy-nominated band that explores traditional folk songs through a wider musical lens. The Stringband brings that idea to rooms of every size, with no backline. It made its debut on October&nbsp;12, 2026, at a community concert during a residency with Onstage Ogden in Ogden, Utah.</p>
+        <p>The trio often brings one question into classrooms and community rooms: what does it mean to be American, and what is American music? In their version of Bruce Springsteen&rsquo;s &ldquo;Born in the U.S.A.,&rdquo; Clay Ross sings the first verse, Fabiola Méndez sings one in Spanish, Harini Raghavan sings one in Tamil, and all three meet on the chorus.</p>
+      </div>
+      <ul class="progs people">
+        <li>
+          <h3>Fabiola Méndez</h3>
+          <p class="len small">Puerto Rican cuatro and vocals</p>
+          <p class="txt">A cuatrista, singer and composer from Caguas, Puerto Rico. She has her own NPR Tiny Desk (2024) and played in the band for Bad Bunny&rsquo;s Tiny Desk (2025).</p>
+        </li>
+        <li>
+          <h3>Harini Raghavan</h3>
+          <p class="len small">Violin and vocals</p>
+          <p class="txt">A Chennai-born violinist and vocalist trained in Carnatic (South Indian classical) music, and a co-lead singer of American Patchwork Quartet.</p>
+        </li>
+        <li>
+          <h3>Clay Ross</h3>
+          <p class="len small">Guitar and vocals</p>
+          <p class="txt">A guitarist, singer and bandleader from Anderson, South Carolina, based in Brooklyn. He leads American Patchwork Quartet and is a two-time Grammy winner with Ranky Tanky.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <!-- END about -->
+
+  <!-- BLOCK photos. Optional. One list item per photo; r = width / height. Each photo links to its full-size file.
+       The caption names everyone left to right, so nobody captions the cuatro player as the violinist. -->
+  <section id="photos" aria-labelledby="photos-h">
+    <div class="wrap">
+      <div class="head"><h2 class="eyebrow" id="photos-h">Photos</h2><div class="xrow" aria-hidden="true"></div></div>
+      <ul class="gallery body">
+        <li style="--r:1.333"><a href="stringband-melting-pot-andrew-barrett-watson.jpg"><img src="stringband-melting-pot-andrew-barrett-watson.jpg" alt="Three musicians seated in a shallow arc in a community room, playing a Puerto Rican cuatro, a violin and an acoustic guitar" width="2000" height="1500" loading="lazy" decoding="async"></a><p class="credit">Fabiola Méndez (cuatro), Harini Raghavan (violin) and Clay Ross (guitar) at the Melting Pot of American Roots Music, a community concert during their Onstage Ogden residency, Ogden, Utah, October&nbsp;12, 2026. <b>Photo: Andrew Barrett Watson</b></p></li>
+        <li style="--r:1.5"><a href="stringband-backstage-clay-ross.jpg"><img src="stringband-backstage-clay-ross.jpg" alt="Three musicians smiling close to the camera in front of a pale curtain: a man in a wide-brimmed hat and two women" width="2000" height="1333" loading="lazy" decoding="async"></a><p class="credit">Clay Ross, Harini Raghavan and Fabiola Méndez backstage at The Monarch, Ogden, Utah, October&nbsp;14, 2026. <b>Photo: Clay Ross</b></p></li>
+      </ul>
+    </div>
+  </section>
+  <!-- END photos -->
+
+  <!-- BLOCK stage and materials. Optional. What a production manager needs before the rider arrives, then the
+       documents. Any row can go. The full rider is not hosted here because it prints a personal mobile number;
+       the stage plot page carries no contact details, so that one is. -->
+  <section id="materials" aria-labelledby="mat-h">
+    <div class="wrap">
+      <div class="head"><h2 class="eyebrow" id="mat-h">Stage and materials</h2><div class="xrow" aria-hidden="true"></div></div>
+      <dl class="facts">
+        <div><dt>Lineup</dt><dd>Three musicians, and all three sing. Fabiola Méndez, Puerto Rican cuatro. Harini Raghavan, violin. Clay Ross, guitar.</dd></div>
+        <div><dt>Rooms</dt><dd>Up to about 100 seats, the trio can play fully acoustic with no PA. Larger rooms take one condenser mic. Halls over about 400 seats and outdoor shows are worked out in the advance.</dd></div>
+        <div><dt>On stage</dt><dd>
+          <ul>
+            <li>A stage at least 12 feet wide and 8 feet deep</li>
+            <li>Three sturdy armless chairs, all the same height</li>
+            <li>One large-diaphragm cardioid condenser mic on a heavy boom stand, with phantom power. Ear Trumpet Labs Louise preferred.</li>
+            <li>No backline, no monitors and no power on stage</li>
+            <li>A wireless handheld for the presenter&rsquo;s announcements</li>
+            <li>A 45-minute soundcheck, starting at least 90 minutes before doors</li>
+          </ul>
+        </dd></div>
+        <div><dt>Materials</dt><dd>
+          <ul>
+            <li><a href="stringband-stage-plot.png">Stage plot and input list</a> (PNG)</li>
+            <li><a href="https://drive.google.com/drive/folders/1wezVFkyTGpnBTX_xQn2SeGFB8q4-3qDB" rel="noopener">Booking kit</a>: the full technical and hospitality rider, the one-sheet, programs and bios, the logo, and press and promo photos with captions.</li>
+            <li>Press photos: open either photo above for the larger file.</li>
+          </ul>
+        </dd></div>
+        <div><dt>Follow</dt><dd><a href="https://www.youtube.com/@AmericanPatchwork" rel="noopener">YouTube</a>, <a href="https://www.instagram.com/americanpatchworkquartet" rel="noopener">Instagram</a></dd></div>
+      </dl>
+    </div>
+  </section>
+  <!-- END stage and materials -->
+
+  <!-- BLOCK booking. Required. -->
+  <section class="book" id="booking" aria-labelledby="book-h">
+    <div class="wrap">
+      <p class="eyebrow">Booking</p>
+      <h2 id="book-h">Ask about a date</h2>
+      <p class="book__lines"><a href="mailto:clay@hometeammgmt.org?subject=American%20Patchwork%20Stringband">clay@hometeammgmt.org</a></p>
+      <a class="btn" href="mailto:clay@hometeammgmt.org?subject=American%20Patchwork%20Stringband">Write to Clay Ross</a>
+      <p class="book__note">American Patchwork Stringband is represented by The Kurland Agency and managed by Home Team. Write to Clay Ross about a residency, workshops, a performance or a season, and we will bring the agency in.</p>
+      <!-- BLOCK APAP line. Optional. Take it out after January 18, 2027. -->
+      <p class="book__note">At APAP|NYC, January&nbsp;15 to&nbsp;18? <a href="mailto:clay@hometeammgmt.org?subject=APAP%20meeting%3A%20American%20Patchwork%20Stringband">Book a meeting</a>.</p>
+      <!-- END APAP line -->
+    </div>
+  </section>
+  <!-- END booking -->
+
+</main>
+
+<!-- BLOCK footer. Required. The homepage's footer. -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="xrow" aria-hidden="true"></div>
+    <div class="foot__in">
+      <p><a href="/"><span class="foot__name">Home Team</span></a><span class="foot__label">Brooklyn, New&nbsp;York.</span></p>
+      <p class="foot__mail"><a href="mailto:clay@hometeammgmt.org">clay@hometeammgmt.org</a></p>
+    </div>
+  </div>
+</footer>
+<!-- END footer -->
+
+</div>
+
+<!-- The cloth. The homepage's fragment shader, unchanged: broad folds as a height field, a low sun raking across them,
+     and a patch of full sunlight that makes its round about every 34 seconds. When more artist pages ship, this
+     shader and the script under it belong in one shared file that every page loads. -->
+<script type="x-shader/x-fragment" id="cloth-fs">
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 uRes;   /* drawing buffer, px */
+uniform vec4 uPh;    /* four slow phases, radians: every motion is a sine of one of these, so nothing drifts or pops */
+uniform float uSun;  /* where the sun patch is on its round, radians */
+uniform float uCol;  /* width of the text column as a fraction of the canvas */
+
+float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float noise(vec2 p){
+  vec2 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.);
+  return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x),u.y);
+}
+float cloth(vec2 p){
+  vec2 d1=.25*vec2(cos(uPh.x),sin(uPh.x));
+  vec2 d2=.22*vec2(cos(uPh.y),-sin(uPh.y));
+  vec2 w=vec2(noise(p*.3+d1),noise(p*.3+vec2(4.7,1.3)-d1))-.5;
+  vec2 q=p+1.1*w;
+  float a=dot(q,vec2(.92,.39));
+  float b=dot(q,vec2(-.39,.92));
+  float n1=noise(vec2(a*1.1,b*.24)+d2);
+  float s=sin(a*1.9+3.4*n1+sin(b*.42+.7*sin(uPh.z))-.55*sin(uPh.w));
+  float n2=noise(vec2(a*3.2+3.*n1,b*.5)-1.4*d2);
+  return .50*(n1*2.-1.)+.50*sqrt(s*s+.22)+.10*(n2*2.-1.);
+}
+void main(){
+  vec2 uv=gl_FragCoord.xy/uRes;
+  float asp=uRes.x/uRes.y;
+  float S=mix(3.,2.3,smoothstep(.6,1.5,asp));
+  vec2 v=(uv-.5)*vec2(asp,1.);
+  vec2 p=v*S;
+  float e=2.5*S/uRes.y;
+
+  float h=cloth(p);
+  vec2 g=(vec2(cloth(p+vec2(e,0.)),cloth(p+vec2(0.,e)))-h)/e;
+  vec3 n=normalize(vec3(-g*.62,1.));
+
+  float az=2.9+.25*sin(uSun);
+  vec3 L=normalize(vec3(cos(az),sin(az),.46));
+  float direct=smoothstep(-.1,.95,dot(n,L));
+
+  vec2 c=vec2(.40*asp*cos(uSun+2.2),.08+.36*sin(uSun+2.2));
+  vec2 dv=(v-c)/vec2(.30+.22*asp,.46);
+  float sun=exp(-dot(dv,dv));
+  sun*=.62+.76*noise(v*1.5+.8*vec2(cos(uPh.y),sin(uPh.y))+3.);
+  sun*=.82+.18*sin(uSun+2.2);
+  float m=.5+.5*sun;
+
+  float occ=smoothstep(-.6,.7,h);
+  float s=.09+.12*occ+m*(.05+.82*direct);
+
+  /* keep the cloth deeper behind the type */
+  float edge=smoothstep(uCol*.5-.04,uCol*.5+.24,abs(uv.x-.5));
+  s*=mix(.88,1.,edge);
+
+  vec3 col=mix(vec3(.043,.067,.125),vec3(.071,.106,.188),smoothstep(0.,.24,s));
+  col=mix(col,vec3(.106,.165,.298),smoothstep(.18,.5,s));
+  col=mix(col,vec3(.161,.247,.455),smoothstep(.44,.82,s));
+  col=mix(col,vec3(.247,.353,.612),smoothstep(.78,1.12,s));
+  col+=vec3(.14,.075,.018)*sun*sun*direct*mix(.6,1.,edge);
+
+  /* a ceiling on brightness, so the type always has its contrast */
+  float lum=dot(pow(col,vec3(2.2)),vec3(.2126,.7152,.0722));
+  float cap=mix(.066,.125,edge);
+  col*=min(1.,pow(cap/max(lum,1e-4),.4545));
+
+  col+=(hash(gl_FragCoord.xy+7.)-.5)/255.;
+  gl_FragColor=vec4(col,1.);
+}
+</script>
+
+<script>
+/* ---------- the cloth: the homepage's script. One change: the deep column is as wide as the page's content,
+   because here the type runs the full width instead of sitting in the middle. ---------- */
+(function(){
+  var wrap=document.getElementById('cloth');if(!wrap)return;
+  var cv=wrap.querySelector('canvas'),src=document.getElementById('cloth-fs');
+  var MAXPX=420000;   /* the folds are broad and soft, so a small picture stretched up is enough */
+  var COLPX=1228;     /* px width kept deep behind the type and the photo */
+  var T0=11;          /* the moment the cloth starts from, and the still frame under reduced motion */
+  var gl,uRes,uPh,uSun,uCol,col=1,clock=T0,last=0,raf=0,onscreen=true,lost=false;
+  var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+  function build(){
+    var o={alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'};
+    gl=cv.getContext('webgl',o)||cv.getContext('experimental-webgl',o);
+    if(!gl)return false;
+    function sh(type,text){
+      var s=gl.createShader(type);gl.shaderSource(s,text);gl.compileShader(s);
+      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)||'shader');
+      return s;
+    }
+    var pr=gl.createProgram();
+    gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+    gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,src.textContent));
+    gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr)||'link');
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    var a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+    uRes=gl.getUniformLocation(pr,'uRes');uPh=gl.getUniformLocation(pr,'uPh');
+    uSun=gl.getUniformLocation(pr,'uSun');uCol=gl.getUniformLocation(pr,'uCol');
+    return true;
+  }
+  function size(){
+    var w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return false;
+    var k=Math.min(1,Math.sqrt(MAXPX/(w*h)));
+    var bw=Math.max(16,Math.round(w*k)),bh=Math.max(16,Math.round(h*k));
+    if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh}
+    gl.viewport(0,0,bw,bh);
+    col=Math.min(1,COLPX/w);
+    return true;
+  }
+  function ph(period){return 6.283185307*((clock/period)%1)}
+  function draw(){
+    gl.uniform2f(uRes,cv.width,cv.height);
+    gl.uniform4f(uPh,ph(47),ph(61),ph(29),ph(38));
+    gl.uniform1f(uSun,ph(34));
+    gl.uniform1f(uCol,col);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  function frame(now){
+    raf=requestAnimationFrame(frame);
+    if(now-last<24)return;                         /* about 30 frames a second is plenty for motion this slow */
+    clock+=Math.min(.1,(now-last)/1000);last=now;
+    draw();
+  }
+  function sync(){   /* run only while it can be seen and motion is welcome */
+    var go=!lost&&onscreen&&!document.hidden&&!(mq&&mq.matches);
+    if(go&&!raf)raf=requestAnimationFrame(frame);
+    else if(!go&&raf){cancelAnimationFrame(raf);raf=0}
+  }
+  function fresh(){if(!lost&&size())draw()}
+  try{
+    if(!build()||!size())return;
+    draw();
+    wrap.className+=' on';
+    document.addEventListener('visibilitychange',sync);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(en){onscreen=en[en.length-1].isIntersecting;sync()}).observe(wrap);
+    if(mq){var ch=function(){sync();fresh()};if(mq.addEventListener)mq.addEventListener('change',ch);else if(mq.addListener)mq.addListener(ch)}
+    if('ResizeObserver' in window)new ResizeObserver(fresh).observe(wrap);else window.addEventListener('resize',fresh);
+    cv.addEventListener('webglcontextlost',function(e){e.preventDefault();lost=true;sync();wrap.className=wrap.className.replace(' on','')});
+    cv.addEventListener('webglcontextrestored',function(){try{if(build()){lost=false;fresh();wrap.className+=' on';sync()}}catch(e){}});
+    sync();
+  }catch(e){
+    wrap.className=wrap.className.replace(' on','');   /* any failure leaves the still gradient */
+    if(raf)cancelAnimationFrame(raf);
+  }
+})();
+
+/* ---------- the X rows stitch across once, as each comes into view (the homepage's script) ---------- */
+(function(){
+  var root=document.documentElement;
+  if(!/(^|\s)rows(\s|$)/.test(root.className))return;
+  function all(){root.className=root.className.replace(/(^|\s)rows(?=\s|$)/,'')}
+  try{
+    var rows=document.querySelectorAll('.xrow');
+    var io=new IntersectionObserver(function(en){
+      for(var i=0,k=0;i<en.length;i++){
+        if(!en[i].isIntersecting)continue;
+        var r=en[i].target,n=Math.max(1,Math.floor(r.offsetWidth/18));   /* one step per X */
+        r.style.transitionTimingFunction='steps('+n+',end)';
+        r.style.transitionDuration=Math.min(1100,n*15)+'ms';
+        r.style.transitionDelay=(k++*110)+'ms';
+        r.className+=' in';
+        io.unobserve(r);
+      }
+    },{rootMargin:'0px 0px -6% 0px'});
+    for(var j=0;j<rows.length;j++)io.observe(rows[j]);
+  }catch(e){all()}
+})();
+
+/* ---------- video: the still becomes the player on click, so the page loads no YouTube code until asked.
+   Without this script the still is an ordinary link to the video. ---------- */
+(function(){
+  var plays=document.querySelectorAll('.vid__play');
+  for(var i=0;i<plays.length;i++)plays[i].addEventListener('click',function(e){
+    var a=this,id=a.getAttribute('data-id');
+    if(!id||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    e.preventDefault();
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0';
+    f.title=(a.getAttribute('aria-label')||'Video').replace(/^Play /,'');
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+    a.parentNode.replaceChild(f,a);
+    try{f.focus()}catch(err){}
+  });
+})();
+</script>
+</body>
+</html>

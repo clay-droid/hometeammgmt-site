@@ -3,6 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  HOME TEAM ARTIST PAGE. A template, filled in here for Natalie & Brittany Haas.
+  Draft by Fable, 2026-12-04. Not published.
+
+  PATHS
+  This draft sits in hometeam-brand/fable-artist-page-2026-12-04/, so it reaches across into the site folder:
+       the act's photos. In production they sit in the same folder as this page.
+    ../        logo and icons. In production that is ../
+  Two find-and-replace passes make it production-ready, in this order:
+    1.     becomes nothing
+    2.  ../        becomes ../
+
+  REUSING IT FOR ANOTHER ACT
+  Every block in the body opens with a comment that starts BLOCK and says whether it is required or optional.
+    Required:  top bar, hero (descriptor, name, photo, credit, booking line), booking, footer.
+    Optional:  credential line, pull quote, watch, tour, availability, about, photos, press, for presenters.
+  Delete an optional block whole, from its BLOCK comment to its END comment. If the top bar links to it
+  (Availability does), point that link at the block that replaces it, or delete the link. Nothing else depends on any block.
+  Tour and Availability are the same rows. Show Tour when there are confirmed dates, Availability when there are
+  open windows, both when both are true.
+  Per act: the title and meta tags, the hero, and the subject lines in the mailto links. A portrait hero photo takes
+  class "hero hero--portrait". The styles and scripts do not change from act to act.
+
+  FACTS ONLY. Every name, date, quote, credit and link on this page came from the live Haas page as it stood on
+  2026-12-04. Put nothing here that has not been checked against its source.
+-->
 <title>Natalie &amp; Brittany Haas · Home Team</title>
 <meta name="description" content="Natalie &amp; Brittany Haas, cello and fiddle. Grammy-nominated album North Node. Touring windows, bio, video and booking through Home Team.">
 <meta property="og:title" content="Natalie &amp; Brittany Haas">
@@ -14,111 +40,211 @@
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- the same font request as the homepage, character for character, so a visitor coming from there already has it -->
 <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;1,400&family=Instrument+Serif:ital@0;1&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+<script>
+/* Decided before first paint: the X rows stitch across as they come into view, unless motion is not welcome. */
+(function(){try{
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if('IntersectionObserver' in window)document.documentElement.className+=' rows';
+}catch(e){}})();
+</script>
 <style>
 :root{
-  --ink:#0F1728;--thread:#F6EFE4;--soft:#D9D4C7;--sand:#DDCBA2;--blue:#7E92BF;
-  --serif:"Baskervville","Baskerville","Libre Baskerville",Georgia,serif;
+  /* the homepage's palette, unchanged */
+  --ink:#0F1728;      /* the cloth in shade; the page under everything */
+  --thread:#F6EFE4;   /* cream thread: logo and main type */
+  --soft:#D9D4C7;     /* labels */
+  --sand:#DDCBA2;     /* credentials, regions, sources: the one warm note */
+  --blue:#7E92BF;     /* indigo thread for the X rows */
+  --rule:rgba(126,146,191,.28);
+  --serif:"Baskervville","Baskerville","Libre Baskerville","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --quote:"Instrument Serif","Baskervville","Baskerville",Georgia,serif;
   --sans:"Libre Franklin","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --gap:clamp(24px,3.6vw,56px);   /* the one gutter: every column on the page is cut from the same twelve */
   --xrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 0 24 12'%3E%3Cpath d='M1 1l10 10M11 1L1 11' fill='none' stroke='%237E92BF' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
   --weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .62' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.27 0 0 0 .365 .27 0 0 0 .365 .27 0 0 0 .365 0 0 0 0 1' result='a'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62 .012' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.27 0 0 0 .365 .27 0 0 0 .365 .27 0 0 0 .365 0 0 0 0 1'/%3E%3CfeComposite in2='a' operator='arithmetic' k2='.5' k3='.5'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23w)'/%3E%3C/svg%3E");
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;background:var(--ink)}
-body{margin:0;color:var(--thread);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;
-  background:radial-gradient(70% 40% at 12% 0%,#2B467F 0%,rgba(43,70,127,0) 70%),radial-gradient(55% 35% at 95% 10%,#1E3157 0%,rgba(30,49,87,0) 70%),var(--weave),var(--ink);
-  background-blend-mode:normal,normal,overlay,normal;background-repeat:no-repeat,no-repeat,repeat,no-repeat;background-size:100% 1400px,100% 1400px,240px 240px,auto}
+body{margin:0;background:var(--ink);color:var(--thread);font-family:var(--sans);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 a{color:inherit}
 a:focus-visible{outline:2px solid var(--thread);outline-offset:5px;border-radius:2px}
 ::selection{background:#34549A;color:#fff}
+.skip{position:absolute;left:16px;top:-80px;z-index:10;padding:12px 18px;background:var(--thread);color:var(--ink);font-weight:500;text-decoration:none}
+.skip:focus{top:16px}
+
+/* ---------- the cloth: the homepage's, lying behind the first screen ---------- */
+.page{position:relative;isolation:isolate;overflow:hidden;background:var(--ink)}
+@supports (background-blend-mode:overlay){
+  /* below the cloth the weave is blended once into the flat color, so the still sections cost nothing */
+  .page{background:linear-gradient(rgba(15,23,40,.3),rgba(15,23,40,.3)),var(--weave),var(--ink);background-blend-mode:normal,overlay,normal}
+}
+.cloth{
+  position:absolute;left:0;right:0;top:0;height:clamp(760px,118vh,1080px);z-index:-1;pointer-events:none;
+  /* what you see with no WebGL and no script: the same light, held still */
+  background:
+    radial-gradient(75% 62% at 10% 4%,#2B467F 0%,rgba(43,70,127,0) 68%),
+    radial-gradient(60% 55% at 96% 38%,#1E3157 0%,rgba(30,49,87,0) 70%),
+    linear-gradient(168deg,#16233C 0%,#0E1626 72%);
+  -webkit-mask-image:linear-gradient(#000 58%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(#000 58%,rgba(0,0,0,0) 100%);
+}
+.cloth canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease}
+.cloth.on canvas{opacity:1}
+@supports (mix-blend-mode:overlay){
+  .cloth::after{content:"";position:absolute;inset:0;background:var(--weave);mix-blend-mode:overlay}
+}
+
+/* ---------- shared pieces ---------- */
 .wrap{max-width:1228px;margin:0 auto;padding:0 clamp(24px,5vw,56px)}
+.eyebrow{margin:0;font-family:var(--sans);font-weight:500;font-size:.9375rem;line-height:1.2;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
 .xrow{height:9px;margin:0 -4.5px;background:var(--xrow) 0 50%/18px 9px space no-repeat;opacity:.8}
-.eyebrow{margin:0;font-weight:500;font-size:.9375rem;line-height:1.2;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.rows .xrow{clip-path:inset(0 100% 0 0)}
+.rows .xrow.in{clip-path:inset(0 0 0 0);transition:clip-path .8s linear}
+/* one seam opens every section: label, a row of stitches, then the content */
+section{padding-top:clamp(72px,12vh,132px);scroll-margin-top:calc(-1 * clamp(28px,6vh,64px))}   /* a jump lands with the label near the top, not a screen of space above it */
+.head .xrow{margin-top:clamp(14px,2vh,20px)}
+.wrap>.body{margin-top:clamp(28px,4.4vh,46px)}
+.small{font-weight:500;font-size:clamp(.8125rem,1.05vw,.9375rem);line-height:1.6;letter-spacing:.18em;text-transform:uppercase}
+.small cite,.small i{font-style:italic}
+.grow{background:linear-gradient(currentColor,currentColor) 0 calc(100% - 9px)/0 1px no-repeat;transition:background-size .3s ease}
+a.grow:hover,a.grow:focus-visible,a:hover .grow,a:focus-visible .grow{background-size:calc(100% - .2em) 1px}
 
-/* top bar */
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 32px;padding-top:clamp(20px,3.4vh,34px);padding-bottom:clamp(20px,3.4vh,34px)}
-.top__logo{display:block;width:clamp(170px,18vw,236px);line-height:0}
+/* ---------- top bar ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;padding-top:clamp(18px,3vh,30px);padding-bottom:clamp(18px,3vh,30px)}
+.top__logo{display:block;flex:none;width:clamp(164px,15vw,212px);line-height:0}   /* the small cut, inside its 160 to 299 px range */
 .top__logo img{width:100%;height:auto}
-.top nav{display:flex;flex-wrap:wrap;gap:0 clamp(14px,2.4vw,34px)}
-.top nav a{padding:10px 0;font-weight:500;font-size:.875rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
-.top nav a:hover{text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:1px}
+.top nav{display:flex;gap:0 clamp(18px,2.4vw,34px);margin-right:-.2em}
+.top nav a{padding:13px 0;font-weight:500;font-size:.875rem;line-height:1.2;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+@media (max-width:619px){.top nav a.wide{display:none}}   /* a phone keeps the one link its first screen does not already answer; the logo is the way home */
+@media (max-width:359px){.top nav{display:none}}           /* the logo may not go under 160 px, so on the narrowest phones it stands alone */
 
-/* hero */
-.hero{padding-top:clamp(40px,8vh,96px);padding-bottom:clamp(28px,4vh,44px)}
-h1{margin:clamp(14px,2vh,22px) 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(2.75rem,8vw,7rem);line-height:1;letter-spacing:-.018em;text-wrap:balance}
-.cred{margin:clamp(16px,2.4vh,26px) 0 0;font-weight:500;font-size:clamp(.8125rem,1.1vw,.9375rem);line-height:1.6;letter-spacing:.18em;text-transform:uppercase;color:var(--sand)}
-.cred cite{font-style:italic}
-.photo{margin:0}
-.photo img{display:block;width:100%;height:auto;aspect-ratio:2000/1501;object-fit:cover}
-.photo figcaption{margin-top:10px;font-size:.8125rem;letter-spacing:.04em;color:var(--soft)}
+/* ---------- hero: who, what, proof, the photo, and who to write to, in one screen ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(22px,3.4vh,30px);padding-top:clamp(26px,6vh,60px)}
+h1{margin:clamp(12px,1.8vh,18px) 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(2.75rem,5vw,4.375rem);line-height:1.03;letter-spacing:-.016em;text-wrap:balance;font-variant-numeric:lining-nums}
+.cred{margin:clamp(14px,2vh,22px) 0 0;color:var(--sand);text-wrap:balance}
+.cred cite{white-space:nowrap}
+@media (max-width:480px),(min-width:900px) and (max-width:1079px){.cred--long{font-size:.75rem;letter-spacing:.15em}}   /* a long credential line still breaks at its comma in a narrow column */
+.hero__photo{position:relative;margin:0}
+.hero__photo img{display:block;width:100%;height:auto;background:#16233C;box-shadow:0 30px 60px -30px rgba(3,7,16,.85)}
+.hero__photo figcaption,.credit{margin:10px 0 0;font-size:.8125rem;line-height:1.4;letter-spacing:.04em;color:var(--soft)}
+.contact{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.contact__label{font-weight:500;font-size:.8125rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.contact a{font-family:var(--serif);font-size:clamp(1.3125rem,1.75vw,1.5rem);line-height:1.2;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:rgba(246,239,228,.42);transition:text-decoration-color .25s ease}
+.contact a:hover{text-decoration-color:currentColor}
+@media (min-width:900px){
+  .hero{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:1fr auto;column-gap:var(--gap);row-gap:clamp(26px,4.4vh,40px);align-items:end;padding-bottom:28px}
+  .hero__text{grid-column:1/6;grid-row:1}
+  .hero__act{grid-column:1/6;grid-row:2}   /* the booking line sits on the photo's bottom edge */
+  .hero__photo{grid-column:6/13;grid-row:1/3}
+  .hero--portrait .hero__text,.hero--portrait .hero__act{grid-column:1/8}
+  .hero--portrait .hero__photo{grid-column:8/13}
+  .hero__photo figcaption{position:absolute;right:0;top:100%}
+}
+@media (max-width:899px){
+  /* a tall photo would push everything else off a phone's first screen */
+  .hero--portrait .hero__photo img{aspect-ratio:4/5;object-fit:cover;object-position:var(--focus,50% 25%)}
+}
 
-/* sections */
-section{padding:clamp(56px,10vh,112px) 0 0}
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,3vh,32px)}
-@media (min-width:900px){.grid{grid-template-columns:minmax(220px,1fr) minmax(0,2.4fr);gap:48px}}
-.grid > .eyebrow{padding-top:.5em}
+/* ---------- pull quote ---------- */
+.pull{margin:0 auto;padding-top:clamp(60px,11vh,116px);text-align:center}
+.pull blockquote{margin:0 auto;max-width:17em;font-family:var(--quote);font-style:italic;font-size:clamp(2.125rem,4.7vw,4rem);line-height:1.08;letter-spacing:.003em;text-wrap:balance}
+.pull figcaption{margin-top:clamp(16px,2.4vh,24px);color:var(--sand)}
+.pull a,.press a{text-decoration:none}
+.pull a:hover,.press a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 
-/* availability */
-.avail{list-style:none;margin:0;padding:0}
-.avail li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 32px;padding:clamp(20px,2.8vw,30px) 0}
-.avail li + li{border-top:1px solid rgba(126,146,191,.28)}
-.when{font-family:var(--serif);font-size:clamp(1.625rem,3.2vw,2.5rem);line-height:1.15;font-variant-numeric:lining-nums}
-.where{font-weight:500;font-size:clamp(.8125rem,1.05vw,.9375rem);letter-spacing:.18em;text-transform:uppercase;color:var(--sand)}
-.fine{margin:clamp(16px,2.4vh,24px) 0 0;color:var(--soft)}
-
-/* bio */
-.bio p{margin:0;max-width:36em;font-family:var(--serif);font-size:clamp(1.25rem,1.9vw,1.5rem);line-height:1.5}
-.bio p + p{margin-top:1em}
-
-/* press */
-.quotes{list-style:none;margin:0;padding:0}
-.quotes li{padding:clamp(22px,3vw,34px) 0}
-.quotes li + li{border-top:1px solid rgba(126,146,191,.28)}
-.quotes blockquote{margin:0;font-family:'Instrument Serif',var(--serif);font-style:italic;font-size:clamp(1.5rem,2.8vw,2.25rem);line-height:1.2;text-wrap:balance}
-.quotes p.src{margin:12px 0 0;font-weight:500;font-size:clamp(.8125rem,1.05vw,.9375rem);letter-spacing:.18em;text-transform:uppercase;color:var(--sand)}
-.quotes p.src a{text-decoration:none}
-.quotes p.src a:hover{text-decoration:underline;text-underline-offset:.3em}
-
-/* listen */
-.listen{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-.listen iframe{display:block;width:100%;max-width:520px;height:472px;border:0}
-.svc{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0;padding:0;list-style:none}
-.svc a{display:inline-block;padding:8px 0;font-weight:500;font-size:.875rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(246,239,228,.4)}
-.svc a:hover{border-bottom-color:var(--thread)}
-
-/* video: a still until clicked, then the player */
-.vids{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3vw,36px)}
-@media (min-width:760px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ---------- watch: a still until asked, then the player ---------- */
+.vids{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(30px,4.4vh,44px) var(--gap)}
+@media (min-width:760px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.vid:only-child{grid-column:1/-1}}
 .vid{margin:0}
-.vid button{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#0b1220 center/cover no-repeat;cursor:pointer;color:var(--thread)}
-.vid button::after{content:"";position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border:1px solid var(--thread);border-radius:50%;background:rgba(15,23,40,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23F6EFE4'/%3E%3C/svg%3E") 55% 50%/30px no-repeat;transition:transform .3s ease}
-.vid button:hover::after{transform:scale(1.08)}
-.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
-.vid figcaption{margin-top:12px;font-size:.9375rem;color:var(--soft)}
+.vid__play{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0B1220}
+.vid__play img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.vid__play::after{content:"";position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border:1px solid var(--thread);border-radius:50%;background:rgba(15,23,40,.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23F6EFE4'/%3E%3C/svg%3E") 55% 50%/30px no-repeat;transition:background-color .3s ease}
+@media (hover:hover){.vid__play:hover img{transform:scale(1.025)}.vid__play:hover::after{background-color:rgba(15,23,40,.78)}}
+.vid__play:focus-visible{outline-offset:3px}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#0B1220}
+.vid figcaption{margin-top:14px;font-size:.9375rem;line-height:1.5;color:var(--soft)}
 .vid figcaption b{font-weight:500;color:var(--thread)}
 
-/* facts */
-.facts{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
-.facts div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 0}
-@media (min-width:640px){.facts div{grid-template-columns:200px minmax(0,1fr);gap:24px}}
-.facts div + div{border-top:1px solid rgba(126,146,191,.28)}
-.facts dt{font-weight:500;font-size:.875rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);padding-top:.25em}
-.facts dd{margin:0;font-size:1.0625rem}
-.facts a{text-underline-offset:.25em;text-decoration-thickness:1px}
+/* ---------- tour and availability: one row per date or window, the whole row is the link ---------- */
+.dates{list-style:none;margin:6px 0 0;padding:0}
+.dates li+li{border-top:1px solid var(--rule)}
+.dates a{display:grid;grid-template-columns:minmax(0,1fr);align-items:baseline;gap:10px var(--gap);padding:clamp(20px,2.7vw,30px) 0;text-decoration:none}
+.when{font-family:var(--serif);font-size:clamp(1.625rem,3.1vw,2.5rem);line-height:1.12;letter-spacing:-.008em;font-variant-numeric:lining-nums;text-wrap:balance;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+.where{color:var(--sand)}
+.ask{flex:none;padding:6px 0;margin:-6px -.18em -6px 0;background-position:0 calc(100% - 2px)}
+@media (min-width:900px){
+  .dates a{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .when{grid-column:span 8}
+  .meta{grid-column:span 4}
+}
+@media (hover:hover){.dates a:hover .when{transform:translateX(.22em)}}
+.dates a:focus-visible{outline-offset:-2px}
+.fine{margin:0;padding-top:clamp(18px,2.6vh,24px);border-top:1px solid var(--rule);color:var(--soft)}
 
-/* booking */
-.book{padding-bottom:clamp(56px,9vh,96px);text-align:center}
-.book h2{margin:clamp(14px,2vh,22px) 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.1;text-wrap:balance}
-.btn{display:inline-block;margin-top:clamp(26px,4vh,40px);padding:17px 30px 17px calc(30px + .2em);border:1px solid var(--thread);font-weight:500;font-size:1rem;line-height:1.2;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background .25s ease,color .25s ease}
+/* ---------- about ---------- */
+.bio p{margin:0;font-family:var(--serif);font-size:clamp(1.1875rem,1.55vw,1.375rem);line-height:1.52;font-variant-numeric:lining-nums;text-wrap:pretty}
+.bio p+p{margin-top:1em}
+@media (min-width:900px){.bio{columns:2;column-gap:var(--gap)}.bio p{break-inside:avoid}}
+
+/* ---------- photos: each row of pictures shares one height, whatever their shapes ---------- */
+.gallery{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(24px,3.4vw,40px) var(--gap)}
+.gallery li{flex:var(--r,1) 1 0%;min-width:0}
+.gallery a{display:block}
+.gallery img{display:block;width:100%;height:auto;background:#16233C}
+@media (min-width:700px){.gallery{flex-direction:row}}
+
+/* ---------- press ---------- */
+.press{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.press li{padding:clamp(22px,3.2vh,30px) 0}
+.press li:first-child{padding-top:0}
+.press li+li{border-top:1px solid var(--rule)}
+.press blockquote{margin:0;font-family:var(--quote);font-style:italic;font-size:clamp(1.5rem,2.2vw,1.9375rem);line-height:1.2;text-wrap:pretty}
+.press .src{margin:14px 0 0;color:var(--sand)}
+@media (min-width:900px){
+  .press{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,6vh,56px) var(--gap)}
+  .press--two{grid-template-columns:repeat(2,minmax(0,1fr))}   /* for two or four quotes */
+  .press li,.press li:first-child{padding:0}
+  .press li+li{border-top:0}
+}
+
+/* ---------- for presenters ---------- */
+.facts{margin:6px 0 0}
+.facts>div{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:clamp(18px,2.6vh,24px) 0}
+.facts>div+div{border-top:1px solid var(--rule)}
+.facts dt{font-weight:500;font-size:.875rem;line-height:1.5;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);padding-top:.2em}
+.facts dd{margin:0;max-width:36em}
+.facts ul{list-style:none;margin:0;padding:0}
+.facts li+li{margin-top:.4em}
+.facts a{text-decoration-thickness:1px;text-underline-offset:.25em}
+@media (min-width:760px){.facts>div{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}.facts dt{grid-column:span 4}.facts dd{grid-column:span 8}}
+
+/* ---------- booking and footer: the homepage's own closing blocks ---------- */
+.book{padding-bottom:clamp(64px,11vh,120px);text-align:center}
+.book h2{margin:clamp(16px,2.4vh,24px) 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.2vw,3.75rem);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.btn{display:inline-block;margin-top:clamp(26px,4vh,40px);padding:17px 30px 17px calc(30px + .2em);border:1px solid var(--thread);font-weight:500;font-size:1rem;line-height:1.2;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background-color .25s ease,color .25s ease}
 .btn:hover,.btn:focus-visible{background:var(--thread);color:var(--ink)}
-
 .foot{padding:0 0 clamp(40px,7vh,72px)}
 .foot__in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:18px 48px;padding-top:clamp(30px,5vh,48px)}
 .foot p{margin:0}
-.foot__name{display:block;font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2}
+.foot a{text-decoration:none}
+.foot__name{display:block;font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2;color:var(--thread)}
 .foot__label{display:block;margin-top:8px;font-weight:500;font-size:.875rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
 .foot__mail{font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.vid button::after{transition:none}}
+.foot__mail a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cloth canvas,.grow,.contact a,.vid__play img,.vid__play::after,.when,.btn{transition:none}
+  .vid__play:hover img,.dates a:hover .when{transform:none}
+}
+/* ---------- listen ---------- */
+.listen iframe{display:block;width:100%;max-width:560px;height:472px;border:0}
+.svc{display:flex;flex-wrap:wrap;gap:6px 26px;margin:20px 0 0;padding:0;list-style:none}
+.svc a{display:inline-block;padding:8px 0;font-weight:500;font-size:.875rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(246,239,228,.4)}
+.svc a:hover{border-bottom-color:var(--thread)}
 </style>
 <!-- Meta pixel: APQ Landing Page dataset 1205783823891350 (same as the homepage) -->
 <script>
@@ -130,71 +256,93 @@ fbq('init','1205783823891350');fbq('track','PageView');
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1205783823891350&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<div class="cloth" id="cloth" aria-hidden="true"><canvas></canvas></div>
 
+<!-- BLOCK top bar. Required. The middle link goes to Availability, or to Tour for an act that shows dates instead. -->
 <header class="wrap top">
   <a class="top__logo" href="/" aria-label="Home Team, home"><img src="../hometeam-small-cream.svg" alt="HomeTeam" width="708" height="120"></a>
   <nav aria-label="Main">
-    <a href="/#artists">Artists</a>
-    <a href="#availability">Availability</a>
-    <a href="#booking">Booking</a>
+    <a class="grow wide" href="/#artists">Artists</a>
+    <a class="grow" href="#availability">Availability</a>
+    <a class="grow wide" href="#booking">Booking</a>
   </nav>
 </header>
+<!-- END top bar -->
 
-<main>
+<main id="main">
+
+  <!-- BLOCK hero. Required: descriptor, name, photo with its credit, booking line.
+       Optional inside it: the credential line (class "cred"; add "cred--long" only when it runs past about 30 characters).
+       The photo keeps its own shape, so set width and height to the file's real size.
+       A portrait photo: use class "wrap hero hero--portrait". The columns swap so the photo stays a sensible size,
+       and on a phone it is cropped to 4 by 5. To move that crop, add style="--focus:50% 25%" to the same div. -->
   <div class="wrap hero">
-    <p class="eyebrow">Cello and fiddle</p>
-    <h1>Natalie &amp; Brittany Haas</h1>
-    <p class="cred">Grammy-nominated album <cite>North Node</cite>, Best Traditional Folk Album</p>
-  </div>
-
-  <div class="wrap">
-    <figure class="photo">
-      <img src="haas-irene-young.jpg" alt="Brittany Haas with her fiddle and Natalie Haas with her cello, sitting back to back and laughing" width="2000" height="1501">
+    <div class="hero__text">
+      <p class="eyebrow">Cello and fiddle</p>
+      <h1>Natalie &amp; Brittany Haas</h1>
+      <p class="cred cred--long small">Grammy-nominated album <cite>North Node</cite>, Best Traditional Folk Album</p>
+    </div>
+    <figure class="hero__photo">
+      <img src="haas-irene-young.jpg" alt="Brittany Haas with her fiddle and Natalie Haas with her cello, sitting back to back and laughing" width="2000" height="1501" fetchpriority="high" decoding="async">
       <figcaption>Photo: Irene Young</figcaption>
     </figure>
+    <div class="hero__act">
+      <p class="contact"><span class="contact__label">Booking</span> <a href="mailto:haasduomgmt@gmail.com?subject=Natalie%20%26%20Brittany%20Haas">haasduomgmt@gmail.com</a></p>
+    </div>
   </div>
+  <!-- END hero -->
 
-  <section id="availability" aria-labelledby="avail-h">
-    <div class="wrap grid">
-      <h2 class="eyebrow" id="avail-h">Availability</h2>
-      <div>
-        <ul class="avail">
-          <li><span class="when">November 27 to December 18, 2027</span><span class="where">Southeast</span></li>
-          <li><span class="when">February 22 to March 6, 2028</span><span class="where">Pacific Northwest</span></li>
-          <li><span class="when">March and April 2028</span><span class="where">Region open</span></li>
-        </ul>
-        <div class="xrow" aria-hidden="true"></div>
-        <p class="fine">Touring windows the duo is routing now. For other dates, ask and we will check with them.</p>
+  <!-- BLOCK pull quote. Optional. The single strongest line of press, and it is not repeated under Press. -->
+  <figure class="wrap pull">
+    <blockquote>&ldquo;A definitive expression of the genre.&rdquo;</blockquote>
+    <figcaption class="small"><a href="https://www.songlines.co.uk/reviews/north-node" rel="noopener">Songlines</a>, 9/10, on <cite>North Node</cite></figcaption>
+  </figure>
+  <!-- END pull quote -->
+
+  <!-- BLOCK watch. Optional. One video or two. Each needs its YouTube id in three places: href, data-id, the two image addresses. -->
+  <section id="watch" aria-labelledby="watch-h">
+    <div class="wrap">
+      <div class="head"><h2 class="eyebrow" id="watch-h">Watch</h2><div class="xrow" aria-hidden="true"></div></div>
+      <div class="vids body">
+        <figure class="vid">
+          <a class="vid__play" href="https://www.youtube.com/watch?v=PwC1yVgyIMs" data-id="PwC1yVgyIMs" aria-label="Play Cedar Pass, Peanut Peak, Prairie Chicken">
+            <img src="https://i.ytimg.com/vi/PwC1yVgyIMs/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/PwC1yVgyIMs/sddefault.jpg 640w, https://i.ytimg.com/vi/PwC1yVgyIMs/maxresdefault.jpg 1280w" sizes="(min-width:760px) 44vw, 92vw" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          </a>
+          <figcaption><b>Cedar Pass / Peanut Peak / Prairie Chicken</b>, live in Nashville</figcaption>
+        </figure>
+        <figure class="vid">
+          <a class="vid__play" href="https://www.youtube.com/watch?v=nqT8r_QfeCA" data-id="nqT8r_QfeCA" aria-label="Play Swan Carnival">
+            <img src="https://i.ytimg.com/vi/nqT8r_QfeCA/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/nqT8r_QfeCA/sddefault.jpg 640w, https://i.ytimg.com/vi/nqT8r_QfeCA/maxresdefault.jpg 1280w" sizes="(min-width:760px) 44vw, 92vw" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          </a>
+          <figcaption><b>Swan Carnival</b>, from <i>North Node</i>, live at the Freight &amp; Salvage</figcaption>
+        </figure>
       </div>
     </div>
   </section>
+  <!-- END watch -->
 
-  <section id="about" aria-labelledby="about-h">
-    <div class="wrap grid">
-      <h2 class="eyebrow" id="about-h">About</h2>
-      <div class="bio">
-        <p>Sisters Natalie (cello, Alasdair Fraser &amp; Natalie Haas) and Brittany Haas (fiddle, Punch Brothers, Hawktail, &amp; Crooked Still) began their musical lives together, filling their childhood home with Bach suites and Old-Time tunes alike. Since then, they both have arrived as virtuosi and composers at the highest levels of contemporary string music.</p>
-        <p>These two bright lights join forces as a duo at last for a collaboration a lifetime in the making, and a music encompassing travels through time and space. From Nashville to Norway, the Celtic Isles to California, Natalie and Brittany have absorbed, adapted, and made their own world of music.</p>
-      </div>
-    </div>
-  </section>
+  <!-- BLOCK tour. Optional, and switched off here because this act has no confirmed public dates on the page.
+       For an act with dates, take this block out of its comment and fill each row from the signed contract or the
+       venue's own listing. It goes above Availability. Each row links to tickets.
 
-  <section id="press" aria-labelledby="press-h">
-    <div class="wrap grid">
-      <h2 class="eyebrow" id="press-h">Press</h2>
-      <ul class="quotes">
-        <li><blockquote>&ldquo;A definitive expression of the genre.&rdquo;</blockquote><p class="src"><a href="https://www.songlines.co.uk/reviews/north-node" rel="noopener">Songlines</a>, 9/10, on <cite>North Node</cite></p></li>
-        <li><blockquote>&ldquo;When the sisters get together the results are lively, joyous, masterful and just a complete pleasure.&rdquo;</blockquote><p class="src"><a href="https://celtbritfolkmusic.net/2026/06/20/natalie-brittany-haas-north-node/" rel="noopener">FolkNotes</a></p></li>
-        <li><blockquote>&ldquo;Natalie &amp; Brittany Haas subtly expand their sonic palette while retaining their core sound.&rdquo;</blockquote><p class="src"><a href="https://jambands.com/reviews/2026/10/13/natalie-brittany-haas-north-node/" rel="noopener">Jambands</a></p></li>
-        <li><blockquote>&ldquo;Chops, verve, taste and musicality... phew. I love every note.&rdquo;</blockquote><p class="src">Liz Carroll</p></li>
+  <section id="tour" aria-labelledby="tour-h">
+    <div class="wrap">
+      <div class="head"><h2 class="eyebrow" id="tour-h">Tour</h2><div class="xrow" aria-hidden="true"></div></div>
+      <ul class="dates">
+        <li><a href="TICKET LINK" rel="noopener"><span class="when">MONTH&nbsp;DAY,&nbsp;YEAR</span><span class="meta"><span class="where small">CITY, STATE. VENUE</span><span class="ask small grow">Tickets</span></span></a></li>
       </ul>
     </div>
   </section>
 
+  END tour -->
+
+  <!-- BLOCK listen. Optional. A Bandcamp album player (album id from the album page source) plus streaming links. -->
   <section id="listen" aria-labelledby="listen-h">
-    <div class="wrap grid">
-      <h2 class="eyebrow" id="listen-h">Listen</h2>
-      <div class="listen">
+    <div class="wrap">
+      <div class="head"><h2 class="eyebrow" id="listen-h">Listen</h2><div class="xrow" aria-hidden="true"></div></div>
+      <div class="listen body">
         <iframe title="North Node by Natalie &amp; Brittany Haas, on Bandcamp" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=571412498/size=large/bgcol=0f1728/linkcol=ddcba2/tracklist=true/artwork=small/transparent=true/" seamless></iframe>
         <ul class="svc">
           <li><a href="https://open.spotify.com/album/5TZgPRIK5ouWBJQhntTmTZ" rel="noopener">Spotify</a></li>
@@ -204,66 +352,302 @@ fbq('init','1205783823891350');fbq('track','PageView');
       </div>
     </div>
   </section>
+  <!-- END listen -->
 
-  <section id="watch" aria-labelledby="watch-h">
-    <div class="wrap grid">
-      <h2 class="eyebrow" id="watch-h">Watch</h2>
-      <div class="vids">
-        <figure class="vid">
-          <button type="button" data-id="PwC1yVgyIMs" aria-label="Play Cedar Pass, Peanut Peak, Prairie Chicken" style="background-image:url(https://i.ytimg.com/vi/PwC1yVgyIMs/hqdefault.jpg)"></button>
-          <figcaption><b>Cedar Pass / Peanut Peak / Prairie Chicken</b>, live in Nashville</figcaption>
-        </figure>
-        <figure class="vid">
-          <button type="button" data-id="nqT8r_QfeCA" aria-label="Play Swan Carnival" style="background-image:url(https://i.ytimg.com/vi/nqT8r_QfeCA/hqdefault.jpg)"></button>
-          <figcaption><b>Swan Carnival</b>, from <i>North Node</i>, live at the Freight &amp; Salvage</figcaption>
-        </figure>
+  <!-- BLOCK availability. Optional. Touring windows with a region. Each row opens an email that already names the window. -->
+  <section id="availability" aria-labelledby="avail-h">
+    <div class="wrap">
+      <div class="head"><h2 class="eyebrow" id="avail-h">Availability</h2><div class="xrow" aria-hidden="true"></div></div>
+      <ul class="dates">
+        <li><a href="mailto:haasduomgmt@gmail.com?subject=Natalie%20%26%20Brittany%20Haas%3A%20November%2027%20to%20December%2018%2C%202027%20%28Southeast%29"><span class="when">November&nbsp;27 to December&nbsp;18,&nbsp;2027</span><span class="meta"><span class="where small">Southeast</span><span class="ask small grow">Inquire</span></span></a></li>
+        <li><a href="mailto:haasduomgmt@gmail.com?subject=Natalie%20%26%20Brittany%20Haas%3A%20February%2022%20to%20March%206%2C%202028%20%28Pacific%20Northwest%29"><span class="when">February&nbsp;22 to March&nbsp;6,&nbsp;2028</span><span class="meta"><span class="where small">Pacific Northwest</span><span class="ask small grow">Inquire</span></span></a></li>
+        <li><a href="mailto:haasduomgmt@gmail.com?subject=Natalie%20%26%20Brittany%20Haas%3A%20March%20and%20April%202028"><span class="when">March and April&nbsp;2028</span><span class="meta"><span class="where small">Region open</span><span class="ask small grow">Inquire</span></span></a></li>
+      </ul>
+      <p class="fine">Touring windows the duo is routing now. For other dates, ask and we will check with them.</p>
+    </div>
+  </section>
+  <!-- END availability -->
+
+  <!-- BLOCK about. Optional, though every act should have one. The bio is the artist's own, word for word. -->
+  <section id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="head"><h2 class="eyebrow" id="about-h">About</h2><div class="xrow" aria-hidden="true"></div></div>
+      <div class="bio body">
+        <p>Sisters Natalie (cello, Alasdair Fraser &amp; Natalie Haas) and Brittany Haas (fiddle, Punch Brothers, Hawktail, &amp; Crooked Still) began their musical lives together, filling their childhood home with Bach suites and Old-Time tunes alike. Since then, they both have arrived as virtuosi and composers at the highest levels of contemporary string music.</p>
+        <p>These two bright lights join forces as a duo at last for a collaboration a lifetime in the making, and a music encompassing travels through time and space. From Nashville to Norway, the Celtic Isles to California, Natalie and Brittany have absorbed, adapted, and made their own world of music.</p>
       </div>
     </div>
   </section>
+  <!-- END about -->
 
+  <!-- BLOCK photos. Optional. One list item per photo; r = width / height. Each photo links to its full-size file. -->
+  <section id="photos" aria-labelledby="photos-h">
+    <div class="wrap">
+      <div class="head"><h2 class="eyebrow" id="photos-h">Photos</h2><div class="xrow" aria-hidden="true"></div></div>
+      <ul class="gallery body">
+        <li style="--r:1.332"><a href="haas-irene-young.jpg"><img src="haas-irene-young.jpg" alt="Brittany Haas with her fiddle and Natalie Haas with her cello, sitting back to back and laughing" width="2000" height="1501" loading="lazy" decoding="async"></a><p class="credit">Photo: Irene Young</p></li>
+        <li style="--r:.665"><a href="haas-noah-altshuler.jpg"><img src="haas-noah-altshuler.jpg" alt="Natalie Haas holding her cello and Brittany Haas holding her fiddle, laughing in front of a weathered white wall" width="1197" height="1800" loading="lazy" decoding="async"></a><p class="credit">Photo: Noah Altshuler</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- END photos -->
+
+  <!-- BLOCK press. Optional. Three quotes, or six, sit best. For two or four, use class "press press--two body". -->
+  <section id="press" aria-labelledby="press-h">
+    <div class="wrap">
+      <div class="head"><h2 class="eyebrow" id="press-h">Press</h2><div class="xrow" aria-hidden="true"></div></div>
+      <ul class="press body">
+        <li><blockquote>&ldquo;When the sisters get together the results are lively, joyous, masterful and just a complete pleasure.&rdquo;</blockquote><p class="src small"><a href="https://celtbritfolkmusic.net/2026/06/20/natalie-brittany-haas-north-node/" rel="noopener">FolkNotes</a></p></li>
+        <li><blockquote>&ldquo;Natalie &amp; Brittany Haas subtly expand their sonic palette while retaining their core sound.&rdquo;</blockquote><p class="src small"><a href="https://jambands.com/reviews/2026/10/13/natalie-brittany-haas-north-node/" rel="noopener">Jambands</a></p></li>
+        <li><blockquote>&ldquo;Chops, verve, taste and musicality... phew. I love every note.&rdquo;</blockquote><p class="src small">Liz Carroll</p></li>
+      </ul>
+    </div>
+  </section>
+  <!-- END press -->
+
+  <!-- BLOCK for presenters. Optional. What a production manager needs before the rider arrives. Any row can go. -->
   <section id="presenters" aria-labelledby="pres-h">
-    <div class="wrap grid">
-      <h2 class="eyebrow" id="pres-h">For presenters</h2>
+    <div class="wrap">
+      <div class="head"><h2 class="eyebrow" id="pres-h">For presenters</h2><div class="xrow" aria-hidden="true"></div></div>
       <dl class="facts">
         <div><dt>Lineup</dt><dd>Duo. Natalie Haas, cello. Brittany Haas, fiddle.</dd></div>
-        <div><dt>On stage</dt><dd>Two monitors, two vocal mics on boom stands, two extra XLR lines with phantom power for their own instrument mics, a piano bench or armless chair, and an armless chair. Twenty minutes to set up and soundcheck.</dd></div>
-        <div><dt>Materials</dt><dd><a href="haas-tech-rider.pdf" download>Tech rider and stage plot</a> (PDF). Press photos on request.</dd></div>
+        <div><dt>On stage</dt><dd>
+          <ul>
+            <li>Two monitors</li>
+            <li>Two vocal mics on boom stands</li>
+            <li>Two extra XLR lines with phantom power for their own instrument mics</li>
+            <li>A piano bench or armless chair, and an armless chair</li>
+            <li>Twenty minutes to set up and soundcheck</li>
+          </ul>
+        </dd></div>
+        <div><dt>Materials</dt><dd><a href="haas-tech-rider.pdf" download>Tech rider and stage plot</a> (PDF). Full-size press photos: click any photo above.</dd></div>
         <div><dt>Follow</dt><dd><a href="https://www.instagram.com/natalieandbrittanyhaas/" rel="noopener">Instagram</a></dd></div>
       </dl>
     </div>
   </section>
+  <!-- END for presenters -->
 
+  <!-- BLOCK booking. Required. -->
   <section class="book" id="booking" aria-labelledby="book-h">
     <div class="wrap">
       <p class="eyebrow">Booking</p>
-      <h2 id="book-h">Bring Natalie &amp; Brittany Haas to your stage</h2>
-      <a class="btn" href="mailto:haasduomgmt@gmail.com?subject=Booking%20Natalie%20%26%20Brittany%20Haas">Write to us</a>
-      <p class="fine">haasduomgmt@gmail.com</p>
+      <h2 id="book-h">Ask about a date</h2>
+      <a class="btn" href="mailto:haasduomgmt@gmail.com?subject=Natalie%20%26%20Brittany%20Haas">Write to us</a>
     </div>
   </section>
+  <!-- END booking -->
+
 </main>
 
+<!-- BLOCK footer. Required. The homepage's footer. -->
 <footer class="foot">
   <div class="wrap">
     <div class="xrow" aria-hidden="true"></div>
     <div class="foot__in">
-      <p><a href="/" style="text-decoration:none"><span class="foot__name">Home Team</span></a><span class="foot__label">Brooklyn, New&nbsp;York.</span></p>
+      <p><a href="/"><span class="foot__name">Home Team</span></a><span class="foot__label">Brooklyn, New&nbsp;York.</span></p>
       <p class="foot__mail"><a href="mailto:clay@hometeammgmt.org">clay@hometeammgmt.org</a></p>
     </div>
   </div>
 </footer>
+<!-- END footer -->
+
+</div>
+
+<!-- The cloth. The homepage's fragment shader, unchanged: broad folds as a height field, a low sun raking across them,
+     and a patch of full sunlight that makes its round about every 34 seconds. When more artist pages ship, this
+     shader and the script under it belong in one shared file that every page loads. -->
+<script type="x-shader/x-fragment" id="cloth-fs">
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 uRes;   /* drawing buffer, px */
+uniform vec4 uPh;    /* four slow phases, radians: every motion is a sine of one of these, so nothing drifts or pops */
+uniform float uSun;  /* where the sun patch is on its round, radians */
+uniform float uCol;  /* width of the text column as a fraction of the canvas */
+
+float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float noise(vec2 p){
+  vec2 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.);
+  return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x),u.y);
+}
+float cloth(vec2 p){
+  vec2 d1=.25*vec2(cos(uPh.x),sin(uPh.x));
+  vec2 d2=.22*vec2(cos(uPh.y),-sin(uPh.y));
+  vec2 w=vec2(noise(p*.3+d1),noise(p*.3+vec2(4.7,1.3)-d1))-.5;
+  vec2 q=p+1.1*w;
+  float a=dot(q,vec2(.92,.39));
+  float b=dot(q,vec2(-.39,.92));
+  float n1=noise(vec2(a*1.1,b*.24)+d2);
+  float s=sin(a*1.9+3.4*n1+sin(b*.42+.7*sin(uPh.z))-.55*sin(uPh.w));
+  float n2=noise(vec2(a*3.2+3.*n1,b*.5)-1.4*d2);
+  return .50*(n1*2.-1.)+.50*sqrt(s*s+.22)+.10*(n2*2.-1.);
+}
+void main(){
+  vec2 uv=gl_FragCoord.xy/uRes;
+  float asp=uRes.x/uRes.y;
+  float S=mix(3.,2.3,smoothstep(.6,1.5,asp));
+  vec2 v=(uv-.5)*vec2(asp,1.);
+  vec2 p=v*S;
+  float e=2.5*S/uRes.y;
+
+  float h=cloth(p);
+  vec2 g=(vec2(cloth(p+vec2(e,0.)),cloth(p+vec2(0.,e)))-h)/e;
+  vec3 n=normalize(vec3(-g*.62,1.));
+
+  float az=2.9+.25*sin(uSun);
+  vec3 L=normalize(vec3(cos(az),sin(az),.46));
+  float direct=smoothstep(-.1,.95,dot(n,L));
+
+  vec2 c=vec2(.40*asp*cos(uSun+2.2),.08+.36*sin(uSun+2.2));
+  vec2 dv=(v-c)/vec2(.30+.22*asp,.46);
+  float sun=exp(-dot(dv,dv));
+  sun*=.62+.76*noise(v*1.5+.8*vec2(cos(uPh.y),sin(uPh.y))+3.);
+  sun*=.82+.18*sin(uSun+2.2);
+  float m=.5+.5*sun;
+
+  float occ=smoothstep(-.6,.7,h);
+  float s=.09+.12*occ+m*(.05+.82*direct);
+
+  /* keep the cloth deeper behind the type */
+  float edge=smoothstep(uCol*.5-.04,uCol*.5+.24,abs(uv.x-.5));
+  s*=mix(.88,1.,edge);
+
+  vec3 col=mix(vec3(.043,.067,.125),vec3(.071,.106,.188),smoothstep(0.,.24,s));
+  col=mix(col,vec3(.106,.165,.298),smoothstep(.18,.5,s));
+  col=mix(col,vec3(.161,.247,.455),smoothstep(.44,.82,s));
+  col=mix(col,vec3(.247,.353,.612),smoothstep(.78,1.12,s));
+  col+=vec3(.14,.075,.018)*sun*sun*direct*mix(.6,1.,edge);
+
+  /* a ceiling on brightness, so the type always has its contrast */
+  float lum=dot(pow(col,vec3(2.2)),vec3(.2126,.7152,.0722));
+  float cap=mix(.066,.125,edge);
+  col*=min(1.,pow(cap/max(lum,1e-4),.4545));
+
+  col+=(hash(gl_FragCoord.xy+7.)-.5)/255.;
+  gl_FragColor=vec4(col,1.);
+}
+</script>
 
 <script>
-/* swap a video still for the player on click, so the page loads no YouTube code until asked */
-document.querySelectorAll('.vid button').forEach(function(b){
-  b.addEventListener('click',function(){
+/* ---------- the cloth: the homepage's script. One change: the deep column is as wide as the page's content,
+   because here the type runs the full width instead of sitting in the middle. ---------- */
+(function(){
+  var wrap=document.getElementById('cloth');if(!wrap)return;
+  var cv=wrap.querySelector('canvas'),src=document.getElementById('cloth-fs');
+  var MAXPX=420000;   /* the folds are broad and soft, so a small picture stretched up is enough */
+  var COLPX=1228;     /* px width kept deep behind the type and the photo */
+  var T0=11;          /* the moment the cloth starts from, and the still frame under reduced motion */
+  var gl,uRes,uPh,uSun,uCol,col=1,clock=T0,last=0,raf=0,onscreen=true,lost=false;
+  var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+  function build(){
+    var o={alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'};
+    gl=cv.getContext('webgl',o)||cv.getContext('experimental-webgl',o);
+    if(!gl)return false;
+    function sh(type,text){
+      var s=gl.createShader(type);gl.shaderSource(s,text);gl.compileShader(s);
+      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)||'shader');
+      return s;
+    }
+    var pr=gl.createProgram();
+    gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+    gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,src.textContent));
+    gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr)||'link');
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    var a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+    uRes=gl.getUniformLocation(pr,'uRes');uPh=gl.getUniformLocation(pr,'uPh');
+    uSun=gl.getUniformLocation(pr,'uSun');uCol=gl.getUniformLocation(pr,'uCol');
+    return true;
+  }
+  function size(){
+    var w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return false;
+    var k=Math.min(1,Math.sqrt(MAXPX/(w*h)));
+    var bw=Math.max(16,Math.round(w*k)),bh=Math.max(16,Math.round(h*k));
+    if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh}
+    gl.viewport(0,0,bw,bh);
+    col=Math.min(1,COLPX/w);
+    return true;
+  }
+  function ph(period){return 6.283185307*((clock/period)%1)}
+  function draw(){
+    gl.uniform2f(uRes,cv.width,cv.height);
+    gl.uniform4f(uPh,ph(47),ph(61),ph(29),ph(38));
+    gl.uniform1f(uSun,ph(34));
+    gl.uniform1f(uCol,col);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  function frame(now){
+    raf=requestAnimationFrame(frame);
+    if(now-last<24)return;                         /* about 30 frames a second is plenty for motion this slow */
+    clock+=Math.min(.1,(now-last)/1000);last=now;
+    draw();
+  }
+  function sync(){   /* run only while it can be seen and motion is welcome */
+    var go=!lost&&onscreen&&!document.hidden&&!(mq&&mq.matches);
+    if(go&&!raf)raf=requestAnimationFrame(frame);
+    else if(!go&&raf){cancelAnimationFrame(raf);raf=0}
+  }
+  function fresh(){if(!lost&&size())draw()}
+  try{
+    if(!build()||!size())return;
+    draw();
+    wrap.className+=' on';
+    document.addEventListener('visibilitychange',sync);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(en){onscreen=en[en.length-1].isIntersecting;sync()}).observe(wrap);
+    if(mq){var ch=function(){sync();fresh()};if(mq.addEventListener)mq.addEventListener('change',ch);else if(mq.addListener)mq.addListener(ch)}
+    if('ResizeObserver' in window)new ResizeObserver(fresh).observe(wrap);else window.addEventListener('resize',fresh);
+    cv.addEventListener('webglcontextlost',function(e){e.preventDefault();lost=true;sync();wrap.className=wrap.className.replace(' on','')});
+    cv.addEventListener('webglcontextrestored',function(){try{if(build()){lost=false;fresh();wrap.className+=' on';sync()}}catch(e){}});
+    sync();
+  }catch(e){
+    wrap.className=wrap.className.replace(' on','');   /* any failure leaves the still gradient */
+    if(raf)cancelAnimationFrame(raf);
+  }
+})();
+
+/* ---------- the X rows stitch across once, as each comes into view (the homepage's script) ---------- */
+(function(){
+  var root=document.documentElement;
+  if(!/(^|\s)rows(\s|$)/.test(root.className))return;
+  function all(){root.className=root.className.replace(/(^|\s)rows(?=\s|$)/,'')}
+  try{
+    var rows=document.querySelectorAll('.xrow');
+    var io=new IntersectionObserver(function(en){
+      for(var i=0,k=0;i<en.length;i++){
+        if(!en[i].isIntersecting)continue;
+        var r=en[i].target,n=Math.max(1,Math.floor(r.offsetWidth/18));   /* one step per X */
+        r.style.transitionTimingFunction='steps('+n+',end)';
+        r.style.transitionDuration=Math.min(1100,n*15)+'ms';
+        r.style.transitionDelay=(k++*110)+'ms';
+        r.className+=' in';
+        io.unobserve(r);
+      }
+    },{rootMargin:'0px 0px -6% 0px'});
+    for(var j=0;j<rows.length;j++)io.observe(rows[j]);
+  }catch(e){all()}
+})();
+
+/* ---------- video: the still becomes the player on click, so the page loads no YouTube code until asked.
+   Without this script the still is an ordinary link to the video. ---------- */
+(function(){
+  var plays=document.querySelectorAll('.vid__play');
+  for(var i=0;i<plays.length;i++)plays[i].addEventListener('click',function(e){
+    var a=this,id=a.getAttribute('data-id');
+    if(!id||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    e.preventDefault();
     var f=document.createElement('iframe');
-    f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';
-    f.title=b.getAttribute('aria-label').replace('Play ','');
+    f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0';
+    f.title=(a.getAttribute('aria-label')||'Video').replace(/^Play /,'');
     f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
-    b.replaceWith(f);
+    a.parentNode.replaceChild(f,a);
+    try{f.focus()}catch(err){}
   });
-});
+})();
 </script>
 </body>
 </html>

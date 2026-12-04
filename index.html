@@ -1,11 +1,530 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Home Team Management</title>
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://www.clayross.com/">
-<link rel="canonical" href="https://www.clayross.com/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Team · Artist management. Brooklyn, New York.</title>
+<meta name="description" content="We work for the music. Artist management. Brooklyn, New York.">
+<meta name="theme-color" content="#0F1728">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon-small.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;1,400&family=Instrument+Serif:ital@0;1&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+<script>
+/* Decided before first paint. The logo stitches itself once per session and never under reduced motion;
+   add ?replay to the URL to see it again. Without this script the page is simply finished. */
+(function(){try{
+  var d=document.documentElement;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var seen=false;try{seen=sessionStorage.getItem('ht-stitched')==='1'}catch(e){}
+  if(!seen||/[?&]replay\b/.test(location.search))d.className+=' pre';
+  if('IntersectionObserver' in window)d.className+=' rows';
+}catch(e){}})();
+</script>
+<style>
+:root{
+  --ink:#0F1728;      /* the cloth in shade; the page under everything */
+  --thread:#F6EFE4;   /* cream thread: logo and main type */
+  --soft:#D9D4C7;     /* labels */
+  --sand:#DDCBA2;     /* credentials: the one warm note, the color of the sun on the cloth */
+  --blue:#7E92BF;     /* indigo thread for the X rows */
+  --serif:"Baskervville","Baskerville","Libre Baskerville","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Libre Franklin","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --xrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 0 24 12'%3E%3Cpath d='M1 1l10 10M11 1L1 11' fill='none' stroke='%237E92BF' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  --weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .62' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.27 0 0 0 .365 .27 0 0 0 .365 .27 0 0 0 .365 0 0 0 0 1' result='a'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62 .012' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.27 0 0 0 .365 .27 0 0 0 .365 .27 0 0 0 .365 0 0 0 0 1'/%3E%3CfeComposite in2='a' operator='arithmetic' k2='.5' k3='.5'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23w)'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--thread);font-family:var(--sans);font-size:1.0625rem;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--thread);outline-offset:5px;border-radius:2px}
+::selection{background:#34549A;color:#fff}
+.skip{position:absolute;left:16px;top:-80px;z-index:10;padding:12px 18px;background:var(--thread);color:var(--ink);font-weight:500;text-decoration:none}
+.skip:focus{top:16px}
+
+/* ---------- the cloth ---------- */
+.page{position:relative;isolation:isolate;overflow:hidden;background:var(--ink)}
+/* the weave: a fine grain that takes the light of whatever is under it. Over the moving cloth it is blended live;
+   below, it is blended once into the flat color, so the still sections are the same cloth and cost nothing. */
+@supports (mix-blend-mode:overlay){
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--weave);mix-blend-mode:overlay}
+}
+@supports (background-blend-mode:overlay){
+  main,.foot{background:linear-gradient(rgba(15,23,40,.3),rgba(15,23,40,.3)),var(--weave),var(--ink);background-blend-mode:normal,overlay,normal}
+}
+.cloth{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  /* what you see with no WebGL and no script: the same light, held still */
+  background:
+    radial-gradient(75% 62% at 10% 4%,#2B467F 0%,rgba(43,70,127,0) 68%),
+    radial-gradient(60% 55% at 96% 38%,#1E3157 0%,rgba(30,49,87,0) 70%),
+    linear-gradient(168deg,#16233C 0%,#0E1626 72%);
+  -webkit-mask-image:linear-gradient(#000 58%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(#000 58%,rgba(0,0,0,0) 100%);
+}
+.cloth canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease}
+.cloth.on canvas{opacity:1}
+
+/* ---------- screen one ---------- */
+.hero{
+  position:relative;min-height:100vh;min-height:100svh;
+  display:grid;grid-template-rows:auto 1fr;justify-items:center;
+  padding:clamp(16px,2.6vh,28px) 24px clamp(28px,6vh,64px);text-align:center;
+}
+.note{margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .7em;font-size:.9375rem;line-height:1.5;letter-spacing:.04em;color:var(--soft)}
+.note span+span::before,.note a::before{content:"\00B7";display:inline-block;margin-right:.7em;color:var(--soft)}
+.note a{color:var(--thread);text-decoration:none;padding:11px 0}
+.note a u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+.note a:hover u{text-decoration-thickness:2px}
+.hero__mid{align-self:center;display:flex;flex-direction:column;align-items:center;width:100%;padding:clamp(16px,3vh,40px) 0}
+.logo{margin:0;width:min(100%,880px,max(54vw,min(90vw,640px)),112vh);line-height:0}
+.logo{position:relative}
+.logo svg{position:relative}
+.logo .shade{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:soft-light;opacity:0;transition:opacity 1.6s ease;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.logo .shade.on{opacity:1}
+.pre .logo .shade{opacity:0}
+.logo svg{display:block;width:100%;height:auto;overflow:visible}
+.st path,.leg{fill:none;stroke:var(--thread);stroke-width:3.4;stroke-linecap:round}
+.logo .st,.logo #legs{filter:url(#thread)}
+.line,.name,.apap h2,.foot__name,.foot__mail{font-variant-numeric:lining-nums}
+.line{margin:clamp(14px,2.2vh,22px) 0 0;font-family:'Instrument Serif',var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.75rem,min(3.4vw,5vh),2.625rem);line-height:1.15;letter-spacing:.005em;color:var(--soft);text-wrap:balance}
+.label{margin:clamp(26px,4.2vh,44px) 0 0;font-weight:600;font-size:clamp(.7rem,2.9vw,1.3rem);line-height:1.5;letter-spacing:.2em;text-transform:uppercase;color:#F3ECDD;white-space:nowrap}
+@media (max-width:540px){.label{font-size:.875rem;letter-spacing:.22em;line-height:1.7}.label span{display:block}}
+.nav{margin-top:clamp(26px,5vh,54px);display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(14px,2.6vw,38px)}
+.nav a{display:block;padding:14px 6px 14px calc(6px + .2em);font-weight:500;font-size:clamp(.9375rem,1.25vw,1.125rem);line-height:1.2;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;
+  background:linear-gradient(currentColor,currentColor) calc(6px + .2em) calc(100% - 9px)/0 1px no-repeat;transition:background-size .3s ease}
+.nav a:hover,.nav a:focus-visible{background-size:calc(100% - 12px - .4em) 1px}
+
+/* ---------- the logo stitching itself: runs once, only when the head script asked for it ---------- */
+.pre .st path{stroke:#9DB0DA;stroke-width:1.1;opacity:.62} /* the printed pattern, readable at frame one, stitched over */
+.leg{stroke-dasharray:12.8 14;stroke-dashoffset:12.8;visibility:hidden;animation:leg 80ms linear forwards}
+@keyframes leg{from{visibility:visible;stroke-dashoffset:12.8}to{visibility:visible;stroke-dashoffset:0}}
+
+/* ---------- below the fold ---------- */
+.wrap{max-width:1228px;margin:0 auto;padding:0 clamp(24px,5vw,56px)}
+.xrow{height:9px;margin:0 -4.5px;background:var(--xrow) 0 50%/18px 9px space no-repeat;opacity:.8}
+.rows .xrow{clip-path:inset(0 100% 0 0)}
+.rows .xrow.in{clip-path:inset(0 0 0 0);transition:clip-path .8s linear}
+.eyebrow{margin:0;font-family:var(--sans);font-weight:500;font-size:.9375rem;line-height:1.2;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+
+.artists{padding:clamp(72px,13vh,150px) 0 clamp(56px,9vh,104px)}
+.artists .eyebrow{margin-bottom:clamp(22px,3vh,32px)}
+.roster{list-style:none;margin:0;padding:0}
+.roster li{scroll-margin-top:38vh}
+.roster a{display:block;padding:clamp(24px,3.2vw,40px) 0 clamp(26px,3.4vw,42px);text-decoration:none}
+.name{display:block;font-family:var(--serif);font-size:clamp(2.125rem,5.05vw,4.625rem);line-height:1.06;letter-spacing:-.012em;text-wrap:balance;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.cred{display:block;margin-top:clamp(12px,1.3vw,18px);font-weight:500;font-size:clamp(.8125rem,1.05vw,.9375rem);line-height:1.5;letter-spacing:.18em;text-transform:uppercase;color:var(--sand)}
+.cred cite{font-style:italic}
+@media (hover:hover){
+  .roster a:hover .name{transform:translateX(.22em)}
+}
+.roster a:focus-visible{outline-offset:-2px}
+
+.apap{padding:clamp(56px,10vh,120px) 0 clamp(72px,12vh,140px);text-align:center}
+.apap h2{margin:clamp(16px,2.4vh,24px) 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.2vw,3.75rem);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.btn{display:inline-block;margin-top:clamp(26px,4vh,40px);padding:17px 30px 17px calc(30px + .2em);border:1px solid var(--thread);font-weight:500;font-size:1rem;line-height:1.2;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background-color .25s ease,color .25s ease}
+.btn:hover,.btn:focus-visible{background:var(--thread);color:var(--ink)}
+
+.foot{padding:0 0 clamp(40px,7vh,72px)}
+.foot__in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:18px 48px;padding-top:clamp(30px,5vh,48px)}
+.foot p{margin:0}
+.foot__name{display:block;font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2;color:var(--thread)}
+.foot__label{display:block;margin-top:8px;text-wrap:balance;font-weight:500;font-size:.875rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.foot__mail{font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2}
+#artists,#apap,#about,#contact{scroll-margin-top:24px}
+
+@media (max-width:560px){
+  .note span+span::before{margin-right:.55em}
+  .note{gap:0 .55em;font-size:.875rem}
+  .note a{flex-basis:100%}
+  .note a::before{content:none}
+  .nav{display:grid;grid-template-columns:auto auto;gap:0 22px}
+
+  .artists{padding-top:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cloth canvas,.nav a,.name,.btn{transition:none}
+}
+</style>
 </head>
-<body><p><a href="https://www.clayross.com/">Continue to clayross.com</a></p></body>
+<body>
+<a class="skip" href="#artists">Skip to artists</a>
+<div class="page">
+
+<header class="hero" id="top">
+  <div class="cloth" id="cloth" aria-hidden="true"><canvas></canvas></div>
+
+  <p class="note"><span>APAP|NYC 2027</span><span>January 15 to 18</span><a href="#contact"><u>Book a meeting</u></a></p>
+
+  <div class="hero__mid">
+    <h1 class="logo">
+      <!-- Ty Wilkins's cross-stitch wordmark, rebuilt from stitch-cells.json: 150 cells on a 12px grid, two legs each,
+           listed in the order a hand would work them, letter by letter. MGMT and the stitched rules were retired 2026-12-04. -->
+      <svg viewBox="87 56 712 112" role="img" aria-label="Home Team" focusable="false">
+        <defs>
+          <filter id="thread" filterUnits="userSpaceOnUse" x="80" y="46" width="728" height="132" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="body"/>
+            <feDiffuseLighting in="body" surfaceScale="1.6" diffuseConstant="1" lighting-color="#ffffff" result="diff"><feDistantLight azimuth="235" elevation="60"/></feDiffuseLighting>
+            <feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="0.42" k2="0.62" result="shaded"/>
+            <feTurbulence type="fractalNoise" baseFrequency="0.3 1.9" numOctaves="2" seed="4" result="twist"/>
+            <feColorMatrix in="twist" type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  1.6 0 0 0 -0.3" result="twistA"/>
+            <feComposite in="shaded" in2="twist" operator="arithmetic" k1="0.5" k2="0.72" result="tex"/>
+            <feComposite in="tex" in2="SourceAlpha" operator="in" result="texIn"/>
+            <feSpecularLighting in="body" surfaceScale="1.6" specularConstant="0.25" specularExponent="8" lighting-color="#fff4e0" result="spec"><feDistantLight azimuth="235" elevation="55"/></feSpecularLighting>
+            <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+            <feComposite in="specIn" in2="texIn" operator="arithmetic" k2="0.35" k3="1" result="lit"/>
+            <feGaussianBlur in="SourceAlpha" stdDeviation="0.8" result="sb"/>
+            <feOffset in="sb" dx="0.6" dy="0.9" result="so"/>
+            <feFlood flood-color="#050a17" flood-opacity="0.7"/>
+            <feComposite in2="so" operator="in" result="shadow"/>
+            <feMerge><feMergeNode in="shadow"/><feMergeNode in="lit"/></feMerge>
+          </filter>
+        </defs>
+        <g class="st">
+          <path id="st-up" d="M102 78l9-9M114 78l9-9M126 78l9-9M138 78l9-9M150 90l9-9M150 102l9-9M150 114l9-9M150 126l9-9M150 138l9-9M150 150l9-9M150 162l9-9M150 174l9-9M138 174l9-9M126 174l9-9M114 162l9-9M114 150l9-9M126 138l9-9M102 114l9-9M114 114l9-9M126 102l9-9M90 102l9-9M90 90l9-9M162 126l9-9M174 126l9-9M186 126l9-9M198 126l9-9M198 114l9-9M198 102l9-9M198 90l9-9M198 78l9-9M210 78l9-9M222 78l9-9M234 90l9-9M234 102l9-9M222 114l9-9M198 138l9-9M198 150l9-9M198 162l9-9M198 174l9-9M186 174l9-9M210 174l9-9M246 126l9-9M258 126l9-9M270 138l9-9M270 150l9-9M270 162l9-9M258 174l9-9M246 174l9-9M234 162l9-9M234 150l9-9M234 138l9-9M294 126l9-9M306 138l9-9M306 150l9-9M306 162l9-9M306 174l9-9M294 174l9-9M318 174l9-9M342 174l9-9M342 162l9-9M342 150l9-9M342 138l9-9M330 126l9-9M318 126l9-9M354 126l9-9M366 126l9-9M378 138l9-9M378 150l9-9M378 162l9-9M378 174l9-9M366 174l9-9M390 174l9-9M426 126l9-9M438 126l9-9M450 138l9-9M438 150l9-9M426 150l9-9M414 150l9-9M414 138l9-9M414 162l9-9M426 174l9-9M438 174l9-9M450 174l9-9M474 78l9-9M486 78l9-9M498 78l9-9M510 78l9-9M522 78l9-9M534 78l9-9M546 78l9-9M558 78l9-9M558 90l9-9M522 90l9-9M522 102l9-9M522 114l9-9M522 126l9-9M522 138l9-9M522 150l9-9M522 162l9-9M522 174l9-9M510 174l9-9M534 174l9-9M474 114l9-9M486 114l9-9M498 102l9-9M462 102l9-9M462 90l9-9M570 126l9-9M582 126l9-9M594 138l9-9M582 150l9-9M570 150l9-9M558 150l9-9M558 138l9-9M558 162l9-9M570 174l9-9M582 174l9-9M594 174l9-9M630 126l9-9M642 126l9-9M654 138l9-9M654 150l9-9M654 162l9-9M642 150l9-9M630 150l9-9M618 162l9-9M630 174l9-9M642 174l9-9M666 174l9-9M690 126l9-9M702 138l9-9M702 150l9-9M702 162l9-9M702 174l9-9M690 174l9-9M714 174l9-9M738 174l9-9M738 162l9-9M738 150l9-9M738 138l9-9M726 126l9-9M714 126l9-9M750 126l9-9M762 126l9-9M774 138l9-9M774 150l9-9M774 162l9-9M774 174l9-9M762 174l9-9M786 174l9-9"/>
+          <path d="M102 69l9 9M114 69l9 9M126 69l9 9M138 69l9 9M150 81l9 9M150 93l9 9M150 105l9 9M150 117l9 9M150 129l9 9M150 141l9 9M150 153l9 9M150 165l9 9M138 165l9 9M126 165l9 9M114 153l9 9M114 141l9 9M126 129l9 9M102 105l9 9M114 105l9 9M126 93l9 9M90 93l9 9M90 81l9 9M162 117l9 9M174 117l9 9M186 117l9 9M198 117l9 9M198 105l9 9M198 93l9 9M198 81l9 9M198 69l9 9M210 69l9 9M222 69l9 9M234 81l9 9M234 93l9 9M222 105l9 9M198 129l9 9M198 141l9 9M198 153l9 9M198 165l9 9M186 165l9 9M210 165l9 9M246 117l9 9M258 117l9 9M270 129l9 9M270 141l9 9M270 153l9 9M258 165l9 9M246 165l9 9M234 153l9 9M234 141l9 9M234 129l9 9M294 117l9 9M306 129l9 9M306 141l9 9M306 153l9 9M306 165l9 9M294 165l9 9M318 165l9 9M342 165l9 9M342 153l9 9M342 141l9 9M342 129l9 9M330 117l9 9M318 117l9 9M354 117l9 9M366 117l9 9M378 129l9 9M378 141l9 9M378 153l9 9M378 165l9 9M366 165l9 9M390 165l9 9M426 117l9 9M438 117l9 9M450 129l9 9M438 141l9 9M426 141l9 9M414 141l9 9M414 129l9 9M414 153l9 9M426 165l9 9M438 165l9 9M450 165l9 9M474 69l9 9M486 69l9 9M498 69l9 9M510 69l9 9M522 69l9 9M534 69l9 9M546 69l9 9M558 69l9 9M558 81l9 9M522 81l9 9M522 93l9 9M522 105l9 9M522 117l9 9M522 129l9 9M522 141l9 9M522 153l9 9M522 165l9 9M510 165l9 9M534 165l9 9M474 105l9 9M486 105l9 9M498 93l9 9M462 93l9 9M462 81l9 9M570 117l9 9M582 117l9 9M594 129l9 9M582 141l9 9M570 141l9 9M558 141l9 9M558 129l9 9M558 153l9 9M570 165l9 9M582 165l9 9M594 165l9 9M630 117l9 9M642 117l9 9M654 129l9 9M654 141l9 9M654 153l9 9M642 141l9 9M630 141l9 9M618 153l9 9M630 165l9 9M642 165l9 9M666 165l9 9M690 117l9 9M702 129l9 9M702 141l9 9M702 153l9 9M702 165l9 9M690 165l9 9M714 165l9 9M738 165l9 9M738 153l9 9M738 141l9 9M738 129l9 9M726 117l9 9M714 117l9 9M750 117l9 9M762 117l9 9M774 129l9 9M774 141l9 9M774 153l9 9M774 165l9 9M762 165l9 9M786 165l9 9"/>
+        </g>
+        <g id="legs"></g>
+      </svg>
+    </h1>
+    <p class="label">Artist management. <span>Brooklyn, New&nbsp;York.</span></p>
+    <p class="line">We work for the music.</p>
+    <nav class="nav" aria-label="Main">
+      <a href="#artists">Artists</a>
+      <a href="#apap">APAP 2027</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="artists" id="artists" aria-labelledby="artists-h">
+    <div class="wrap">
+      <h2 class="eyebrow" id="artists-h">Artists</h2>
+      <div class="xrow" aria-hidden="true"></div>
+      <ul class="roster">
+        <li id="apq">
+          <a href="#apq"><span class="name">American Patchwork Quartet</span> <span class="cred">Grammy-nominated</span></a>
+          <div class="xrow" aria-hidden="true"></div>
+        </li>
+        <li id="haas">
+          <a href="#haas"><span class="name">Natalie &amp; Brittany Haas</span> <span class="cred">Grammy-nominated album <cite>North Node</cite></span></a>
+          <div class="xrow" aria-hidden="true"></div>
+        </li>
+        <li id="stringband">
+          <a href="#stringband"><span class="name">American Patchwork Stringband</span></a>
+          <div class="xrow" aria-hidden="true"></div>
+        </li>
+        <li id="clay">
+          <a href="#clay"><span class="name">Clay Ross</span> <span class="cred">Two-time Grammy winner</span></a>
+          <div class="xrow" aria-hidden="true"></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="apap" id="apap" aria-labelledby="apap-h">
+    <div class="wrap">
+      <p class="eyebrow">APAP|NYC 2027</p>
+      <h2 id="apap-h">January&nbsp;15 to&nbsp;18, New&nbsp;York</h2>
+      <a class="btn" href="#contact">Book a meeting</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="xrow" aria-hidden="true"></div>
+    <div class="foot__in">
+      <p id="about"><span class="foot__name">Home Team</span><span class="foot__label">Artist management. Brooklyn, New&nbsp;York.</span></p>
+      <p class="foot__mail" id="contact"><a href="mailto:clay@hometeammgmt.org">clay@hometeammgmt.org</a></p>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<!-- The cloth: one fragment shader. Broad folds as a height field, a low sun raking across them,
+     and a patch of full sunlight that makes its round of the cloth about every 34 seconds. The weave is the CSS grain above. -->
+<script>
+/* ---------- sewn in: the cloth's own light falls across the logo, and the logo rides the cloth a pixel or two ---------- */
+(function(){
+  var logo=document.querySelector('.logo'),svg=logo&&logo.querySelector('svg');if(!svg)return;
+  var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+  var sh=document.createElement('canvas');sh.className='shade';sh.setAttribute('aria-hidden','true');
+  var W=176,H=28;sh.width=W;sh.height=H;logo.appendChild(sh);
+  var ctx=sh.getContext('2d',{willReadFrequently:true});if(!ctx)return;
+  /* the mask is the finished stitches themselves, so the light lands on thread only */
+  var vb=svg.getAttribute('viewBox'),ds=[].map.call(svg.querySelectorAll('.st path'),function(p){return p.getAttribute('d')});
+  var m="<svg xmlns='http://www.w3.org/2000/svg' viewBox='"+vb+"' preserveAspectRatio='none'><path d='"+ds.join(' ')+"' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round'/></svg>";
+  var url='url("data:image/svg+xml,'+encodeURIComponent(m)+'")';
+  sh.style.webkitMaskImage=url;sh.style.maskImage=url;
+  var lo=null,hi=null,dx=0,dy=0,n=0;
+  window.__clothTap=function(cv,wrap){
+    if(document.documentElement.className.indexOf(' pre')>=0&&/(^|\s)pre(\s|$)/.test(document.documentElement.className))return;
+    var wr=wrap.getBoundingClientRect(),lr=svg.getBoundingClientRect();
+    if(!wr.width||!lr.width)return;
+    var kx=cv.width/wr.width,ky=cv.height/wr.height;
+    var sx=(lr.left-wr.left)*kx,sy=(lr.top-wr.top)*ky,sw=lr.width*kx,shh=lr.height*ky;
+    if(sx<0||sy<0||sx+sw>cv.width||sy+shh>cv.height)return;
+    ctx.drawImage(cv,sx,sy,sw,shh,0,0,W,H);
+    var d=ctx.getImageData(0,0,W,H),a=d.data,i,L,mn=1e9,mx=-1e9,sum=0,cx=0,cy=0,lum=new Float32Array(W*H);
+    for(i=0;i<W*H;i++){L=a[i*4]*.2126+a[i*4+1]*.7152+a[i*4+2]*.0722;lum[i]=L;if(L<mn)mn=L;if(L>mx)mx=L;sum+=L;cx+=L*((i%W)/W-.5);cy+=L*(((i/W)|0)/H-.5)}
+    /* a slow, steady range, so the light reads as passing over, never as flicker */
+    lo=lo===null?mn:lo+(Math.min(lo,mn)-lo)*.5+(mn-lo)*.01;
+    hi=hi===null?mx:hi+(Math.max(hi,mx)-hi)*.5+(mx-hi)*.01;
+    var r=Math.max(6,hi-lo);
+    for(i=0;i<W*H;i++){var v=Math.max(0,Math.min(255,128+190*((lum[i]-lo)/r-.5)));a[i*4]=a[i*4+1]=a[i*4+2]=v;a[i*4+3]=255}
+    ctx.putImageData(d,0,0);
+    if(!n++)sh.className+=' on';
+    if(mq&&mq.matches)return;
+    /* ride the cloth: follow where its light is gathered, two pixels at most */
+    var tx=Math.max(-1,Math.min(1,cx/sum*8)),ty=Math.max(-1,Math.min(1,cy/sum*8));
+    dx+=(tx-dx)*.05;dy+=(ty-dy)*.05;
+    svg.style.transform='translate('+(dx*2).toFixed(2)+'px,'+(dy*1.5).toFixed(2)+'px)';
+    sh.style.transform=svg.style.transform;
+  };
+})();
+</script>
+<script type="x-shader/x-fragment" id="cloth-fs">
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 uRes;   /* drawing buffer, px */
+uniform vec4 uPh;    /* four slow phases, radians: every motion is a sine of one of these, so nothing drifts or pops */
+uniform float uSun;  /* where the sun patch is on its round, radians */
+uniform float uCol;  /* width of the text column as a fraction of the canvas */
+
+float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float noise(vec2 p){
+  vec2 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.);
+  return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x),u.y);
+}
+/* the folds: long soft ridges hanging a little off vertical, round on top and pinched between,
+   bent by a slow warp so none is straight */
+float cloth(vec2 p){
+  vec2 d1=.25*vec2(cos(uPh.x),sin(uPh.x));
+  vec2 d2=.22*vec2(cos(uPh.y),-sin(uPh.y));
+  vec2 w=vec2(noise(p*.3+d1),noise(p*.3+vec2(4.7,1.3)-d1))-.5;
+  vec2 q=p+1.1*w;
+  float a=dot(q,vec2(.92,.39));    /* across the folds */
+  float b=dot(q,vec2(-.39,.92));   /* along them */
+  float n1=noise(vec2(a*1.1,b*.24)+d2);                                    /* the broad hang */
+  float s=sin(a*1.9+3.4*n1+sin(b*.42+.7*sin(uPh.z))-.55*sin(uPh.w));      /* the breeze: the folds sway, they do not scroll */
+  float n2=noise(vec2(a*3.2+3.*n1,b*.5)-1.4*d2);                          /* smaller folds between */
+  return .50*(n1*2.-1.)+.50*sqrt(s*s+.22)+.10*(n2*2.-1.);
+}
+void main(){
+  vec2 uv=gl_FragCoord.xy/uRes;
+  float asp=uRes.x/uRes.y;
+  float S=mix(3.,2.3,smoothstep(.6,1.5,asp));
+  vec2 v=(uv-.5)*vec2(asp,1.);          /* screen, height = 1 */
+  vec2 p=v*S;                            /* cloth */
+  float e=2.5*S/uRes.y;
+
+  float h=cloth(p);
+  vec2 g=(vec2(cloth(p+vec2(e,0.)),cloth(p+vec2(0.,e)))-h)/e;
+  vec3 n=normalize(vec3(-g*.62,1.));
+
+  /* a low sun from the left, always across the folds, swinging a little as it goes */
+  float az=2.9+.25*sin(uSun);
+  vec3 L=normalize(vec3(cos(az),sin(az),.46));
+  float direct=smoothstep(-.1,.95,dot(n,L));
+
+  /* the patch of full sunlight and its slow round */
+  vec2 c=vec2(.40*asp*cos(uSun+2.2),.08+.36*sin(uSun+2.2));
+  vec2 dv=(v-c)/vec2(.30+.22*asp,.46);
+  float sun=exp(-dot(dv,dv));
+  sun*=.62+.76*noise(v*1.5+.8*vec2(cos(uPh.y),sin(uPh.y))+3.);
+  sun*=.82+.18*sin(uSun+2.2);
+  float m=.5+.5*sun;
+
+  float occ=smoothstep(-.6,.7,h);
+  float s=.09+.12*occ+m*(.05+.82*direct);
+
+  /* keep the cloth deeper behind the type */
+  float edge=smoothstep(uCol*.5-.04,uCol*.5+.24,abs(uv.x-.5));
+  s*=mix(.88,1.,edge);
+
+  vec3 col=mix(vec3(.043,.067,.125),vec3(.071,.106,.188),smoothstep(0.,.24,s));
+  col=mix(col,vec3(.106,.165,.298),smoothstep(.18,.5,s));
+  col=mix(col,vec3(.161,.247,.455),smoothstep(.44,.82,s));
+  col=mix(col,vec3(.247,.353,.612),smoothstep(.78,1.12,s));
+  col+=vec3(.14,.075,.018)*sun*sun*direct*mix(.6,1.,edge);   /* the sun is warm */
+
+  /* a ceiling on brightness, so the type always has its contrast */
+  float lum=dot(pow(col,vec3(2.2)),vec3(.2126,.7152,.0722));
+  float cap=mix(.066,.125,edge);
+  col*=min(1.,pow(cap/max(lum,1e-4),.4545));
+
+  col+=(hash(gl_FragCoord.xy+7.)-.5)/255.;   /* dither: dark gradients band without it */
+  gl_FragColor=vec4(col,1.);
+}
+</script>
+
+<script>
+/* ---------- the cloth ---------- */
+(function(){
+  var wrap=document.getElementById('cloth');if(!wrap)return;
+  var cv=wrap.querySelector('canvas'),src=document.getElementById('cloth-fs');
+  var MAXPX=420000;   /* the folds are broad and soft, so a small picture stretched up is enough */
+  var COLPX=1010;     /* px width kept deep behind the logo and type */
+  var T0=11;          /* the moment the cloth starts from, and the still frame under reduced motion */
+  var gl,uRes,uPh,uSun,uCol,col=1,clock=T0,last=0,raf=0,onscreen=true,lost=false;
+  var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+  function build(){
+    var o={alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'};
+    gl=cv.getContext('webgl',o)||cv.getContext('experimental-webgl',o);
+    if(!gl)return false;
+    function sh(type,text){
+      var s=gl.createShader(type);gl.shaderSource(s,text);gl.compileShader(s);
+      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)||'shader');
+      return s;
+    }
+    var pr=gl.createProgram();
+    gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+    gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,src.textContent));
+    gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr)||'link');
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);   /* one triangle over the whole view */
+    var a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+    uRes=gl.getUniformLocation(pr,'uRes');uPh=gl.getUniformLocation(pr,'uPh');
+    uSun=gl.getUniformLocation(pr,'uSun');uCol=gl.getUniformLocation(pr,'uCol');
+    return true;
+  }
+  function size(){
+    var w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return false;
+    /* never more than one buffer pixel per CSS pixel, whatever the screen's pixel ratio, and fewer on big screens */
+    var k=Math.min(1,Math.sqrt(MAXPX/(w*h)));
+    var bw=Math.max(16,Math.round(w*k)),bh=Math.max(16,Math.round(h*k));
+    if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh}
+    gl.viewport(0,0,bw,bh);
+    col=Math.min(1,COLPX/w);
+    return true;
+  }
+  function ph(period){return 6.283185307*((clock/period)%1)}
+  function draw(){
+    gl.uniform2f(uRes,cv.width,cv.height);
+    gl.uniform4f(uPh,ph(47),ph(61),ph(29),ph(38));
+    gl.uniform1f(uSun,ph(34));
+    gl.uniform1f(uCol,col);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    if(window.__clothTap)try{window.__clothTap(cv,wrap)}catch(e){}
+  }
+  function frame(now){
+    raf=requestAnimationFrame(frame);
+    if(now-last<24)return;                         /* about 30 frames a second is plenty for motion this slow */
+    clock+=Math.min(.1,(now-last)/1000);last=now;
+    draw();
+  }
+  function sync(){   /* run only while it can be seen and motion is welcome */
+    var go=!lost&&onscreen&&!document.hidden&&!(mq&&mq.matches);
+    if(go&&!raf)raf=requestAnimationFrame(frame);
+    else if(!go&&raf){cancelAnimationFrame(raf);raf=0}
+  }
+  function fresh(){if(!lost&&size())draw()}
+  try{
+    if(!build()||!size())return;
+    draw();
+    wrap.className+=' on';
+    document.addEventListener('visibilitychange',sync);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(en){onscreen=en[en.length-1].isIntersecting;sync()}).observe(wrap);
+    if(mq){var ch=function(){sync();fresh()};if(mq.addEventListener)mq.addEventListener('change',ch);else if(mq.addListener)mq.addListener(ch)}
+    if('ResizeObserver' in window)new ResizeObserver(fresh).observe(wrap);else window.addEventListener('resize',fresh);
+    cv.addEventListener('webglcontextlost',function(e){e.preventDefault();lost=true;sync();wrap.className=wrap.className.replace(' on','')});
+    cv.addEventListener('webglcontextrestored',function(){try{if(build()){lost=false;fresh();wrap.className+=' on';sync()}}catch(e){}});
+    sync();
+  }catch(e){
+    wrap.className=wrap.className.replace(' on','');   /* any failure leaves the still gradient */
+    if(raf)cancelAnimationFrame(raf);
+  }
+})();
+
+/* ---------- the two-pass stitch ---------- */
+(function(){
+  var root=document.documentElement;
+  if(!/(^|\s)pre(\s|$)/.test(root.className))return;
+  var legs=document.getElementById('legs'),ended=false;
+  function finish(){
+    if(ended)return;ended=true;
+    root.className=root.className.replace(/(^|\s)pre(?=\s|$)/,'');
+    if(legs)legs.textContent='';
+  }
+  try{
+    /* the finished logo's own path is the list of stitches, already in working order */
+    var M=document.getElementById('st-up').getAttribute('d').match(/M\d+ \d+/g),C=[],i;
+    for(i=0;i<M.length;i++){var xy=M[i].slice(1).split(' ');C.push([+xy[0],+xy[1]])}
+    var LETTERS=[41,10,21,11,24,11,11,21],NAME=150;   /* H o m e T e a m */
+    if(C.length!==NAME)throw new Error('cells');
+    var NS='http://www.w3.org/2000/svg',frag=document.createDocumentFragment();
+    function leg(d,at,dur){
+      var p=document.createElementNS(NS,'path');
+      p.setAttribute('class','leg');p.setAttribute('d',d);
+      p.style.animationDelay=Math.round(at)+'ms';p.style.animationDuration=dur+'ms';
+      frag.appendChild(p);
+    }
+    function up(i){return 'M'+C[i][0]+' '+C[i][1]+'l9-9'}          /* the "/" leg, bottom left to top right */
+    function back(i){return 'M'+(C[i][0]+9)+' '+C[i][1]+'l-9-9'}   /* the "\" leg, bottom right to top left */
+    function rhythm(n,span,pause){   /* n start times across span ms, a little uneven, with a breath between letters */
+      var t=[0],sum=0,i;
+      for(i=1;i<n;i++){sum+=.6+.8*Math.random()+(pause[i]?4:0);t.push(sum)}
+      for(i=0;i<n;i++)t[i]=t[i]/sum*span;
+      return t;
+    }
+    function start(){
+      if(ended)return;
+      try{
+        try{sessionStorage.setItem('ht-stitched','1')}catch(e){}
+        var i,k,s=0,p1={},p2={},t,at;
+        for(k=0;k<LETTERS.length-1;k++){s+=LETTERS[k];p1[s]=1;p2[NAME-s]=1}
+        t=rhythm(NAME,1000,p1);                       /* pass one, left to right: every "/" in the name */
+        for(i=0;i<NAME;i++)leg(up(i),80+t[i],80);
+        t=rhythm(NAME,880,p2);                        /* pass two, back right to left: every "\" */
+        for(i=0;i<NAME;i++)leg(back(NAME-1-i),1120+t[i],80);
+        legs.appendChild(frag);
+        setTimeout(finish,2250);
+      }catch(e){finish()}
+    }
+    function whenVisible(){
+      if(!document.hidden)return requestAnimationFrame(function(){requestAnimationFrame(start)});
+      document.addEventListener('visibilitychange',function seen(){
+        if(document.hidden)return;
+        document.removeEventListener('visibilitychange',seen);start();
+      });
+    }
+    whenVisible();
+  }catch(e){finish()}
+})();
+
+/* ---------- the X rows stitch across once, as each comes into view ---------- */
+(function(){
+  var root=document.documentElement;
+  if(!/(^|\s)rows(\s|$)/.test(root.className))return;
+  function all(){root.className=root.className.replace(/(^|\s)rows(?=\s|$)/,'')}
+  try{
+    var rows=document.querySelectorAll('.xrow');
+    var io=new IntersectionObserver(function(en){
+      for(var i=0,k=0;i<en.length;i++){
+        if(!en[i].isIntersecting)continue;
+        var r=en[i].target,n=Math.max(1,Math.floor(r.offsetWidth/18));   /* one step per X */
+        r.style.transitionTimingFunction='steps('+n+',end)';
+        r.style.transitionDuration=Math.min(1100,n*15)+'ms';
+        r.style.transitionDelay=(k++*110)+'ms';                          /* rows that arrive together still go one after another */
+        r.className+=' in';
+        io.unobserve(r);
+      }
+    },{rootMargin:'0px 0px -6% 0px'});
+    for(var j=0;j<rows.length;j++)io.observe(rows[j]);
+  }catch(e){all()}
+})();
+</script>
+</body>
 </html>

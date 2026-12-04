@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home Team · Artist management. Brooklyn, New York.</title>
-<meta name="description" content="We work for the music. Artist management. Brooklyn, New York.">
+<title>Home Team · Brooklyn, New York. We work for the music.</title>
+<meta name="description" content="We work for the music. Home Team handles management, marketing, content, strategy and tour logistics, depending on what each artist needs. Brooklyn, New York.">
 <meta name="theme-color" content="#0F1728">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icon-small.svg" type="image/svg+xml">
@@ -91,7 +91,7 @@ a:focus-visible{outline:2px solid var(--thread);outline-offset:5px;border-radius
 .line,.name,.apap h2,.foot__name,.foot__mail{font-variant-numeric:lining-nums}
 .line{margin:clamp(14px,2.2vh,22px) 0 0;font-family:'Instrument Serif',var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.75rem,min(3.4vw,5vh),2.625rem);line-height:1.15;letter-spacing:.005em;color:var(--soft);text-wrap:balance}
 .label{margin:clamp(26px,4.2vh,44px) 0 0;font-weight:600;font-size:clamp(.7rem,2.9vw,1.3rem);line-height:1.5;letter-spacing:.2em;text-transform:uppercase;color:#F3ECDD;white-space:nowrap}
-@media (max-width:540px){.label{font-size:.875rem;letter-spacing:.22em;line-height:1.7}.label span{display:block}}
+@media (max-width:540px){.label{font-size:.9375rem}}
 .nav{margin-top:clamp(26px,5vh,54px);display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(14px,2.6vw,38px)}
 .nav a{display:block;padding:14px 6px 14px calc(6px + .2em);font-weight:500;font-size:clamp(.9375rem,1.25vw,1.125rem);line-height:1.2;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;
   background:linear-gradient(currentColor,currentColor) calc(6px + .2em) calc(100% - 9px)/0 1px no-repeat;transition:background-size .3s ease}
@@ -109,7 +109,9 @@ a:focus-visible{outline:2px solid var(--thread);outline-offset:5px;border-radius
 .rows .xrow.in{clip-path:inset(0 0 0 0);transition:clip-path .8s linear}
 .eyebrow{margin:0;font-family:var(--sans);font-weight:500;font-size:.9375rem;line-height:1.2;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
 
-.artists{padding:clamp(72px,13vh,150px) 0 clamp(56px,9vh,104px)}
+.what{padding:clamp(72px,13vh,150px) 0 0}
+.what__line{margin:clamp(18px,2.6vh,28px) 0 0;max-width:30ch;font-family:var(--serif);font-size:clamp(1.625rem,3.1vw,2.75rem);line-height:1.2;letter-spacing:-.008em;color:var(--thread);text-wrap:pretty}
+.artists{padding:clamp(64px,11vh,128px) 0 clamp(56px,9vh,104px)}
 .artists .eyebrow{margin-bottom:clamp(22px,3vh,32px)}
 .roster{list-style:none;margin:0;padding:0}
 .roster li{scroll-margin-top:38vh}
@@ -198,7 +200,7 @@ fbq('init','1205783823891350');fbq('track','PageView');
         <g id="legs"></g>
       </svg>
     </h1>
-    <p class="label">Artist management. <span>Brooklyn, New&nbsp;York.</span></p>
+    <p class="label">Brooklyn, New&nbsp;York.</p>
     <p class="line">We work for the music.</p>
     <nav class="nav" aria-label="Main">
       <a href="#artists">Artists</a>
@@ -210,6 +212,13 @@ fbq('init','1205783823891350');fbq('track','PageView');
 </header>
 
 <main>
+  <section class="what" id="what" aria-labelledby="what-h">
+    <div class="wrap">
+      <h2 class="eyebrow" id="what-h">What we do</h2>
+      <p class="what__line">We handle management, marketing, content, strategy and tour logistics, depending on what each artist needs.</p>
+    </div>
+  </section>
+
   <section class="artists" id="artists" aria-labelledby="artists-h">
     <div class="wrap">
       <h2 class="eyebrow" id="artists-h">Artists</h2>
@@ -248,7 +257,7 @@ fbq('init','1205783823891350');fbq('track','PageView');
   <div class="wrap">
     <div class="xrow" aria-hidden="true"></div>
     <div class="foot__in">
-      <p id="about"><span class="foot__name">Home Team</span><span class="foot__label">Artist management. Brooklyn, New&nbsp;York.</span></p>
+      <p id="about"><span class="foot__name">Home Team</span><span class="foot__label">Brooklyn, New&nbsp;York.</span></p>
       <p class="foot__mail" id="contact"><a href="mailto:clay@hometeammgmt.org">clay@hometeammgmt.org</a></p>
     </div>
   </div>

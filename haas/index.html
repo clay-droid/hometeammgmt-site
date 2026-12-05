@@ -236,6 +236,21 @@ h1{margin:clamp(12px,1.8vh,18px) 0 0;font-family:var(--serif);font-weight:400;fo
 .book__note{margin:clamp(30px,5vh,48px) auto 0;max-width:33em;color:var(--soft);text-wrap:pretty}
 .book__note+.book__note{margin-top:.75em}
 .book__note a{color:var(--thread);text-decoration-thickness:1px;text-underline-offset:.25em}
+.progs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.progs>li{padding:clamp(24px,3.4vh,32px) 0}
+.progs>li:first-child{padding-top:0}
+.progs>li:last-child{padding-bottom:0}
+.progs>li+li{border-top:1px solid var(--rule)}
+.progs h3{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(1.625rem,2.3vw,2.0625rem);line-height:1.14;letter-spacing:-.008em;text-wrap:balance}
+.progs .len{margin:12px 0 0;color:var(--sand);text-wrap:balance}
+.progs .txt{margin:16px 0 0;max-width:34em;text-wrap:pretty}
+.progs .txt+.txt{margin-top:.8em}
+.progs a{text-decoration-thickness:1px;text-underline-offset:.25em}
+@media (min-width:900px){
+  .progs{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);row-gap:clamp(40px,6vh,64px)}
+  .progs>li,.progs>li:first-child,.progs>li:last-child{padding:0}
+  .progs>li+li{border-top:0}
+}
 </style>
 <!-- Meta pixel: APQ Landing Page dataset 1205783823891350 (same as the homepage) -->
 <script>
@@ -358,6 +373,41 @@ fbq('init','1205783823891350');fbq('track','PageView');
     </div>
   </section>
   <!-- END availability -->
+
+  <!-- BLOCK workshops. Optional. Natalie's own descriptions (sheet 16OVTi56P7JfFc_a7nVRT3ddTRA_YNV_nIfcnzJ4JNTs, 2026-12-04). -->
+  <section id="workshops" aria-labelledby="ws-h">
+    <div class="wrap">
+      <div class="head"><h2 class="eyebrow" id="ws-h">Workshops and residencies</h2><div class="xrow" aria-hidden="true"></div></div>
+      <ul class="progs body">
+        <li>
+          <h3>Go beyond the tune</h3>
+          <p class="len small">Workshop. All instruments, all ages, all levels</p>
+          <p class="txt">Learn how to play your instrument in an idiomatic way using bowing patterns and left hand embellishments to explore regional styles from the American old-time fiddle tradition, the Celtic lands, and Scandinavia. Make your tunes come alive by becoming a better dance fiddler, as well as how to be a part of the rhythm section and contribute to the group as a more well-rounded ensemble musician. Learn how to hear and express harmony on bowed strings and develop your sense of groove using dance rhythms found in traditional and non-traditional music.</p>
+        </li>
+        <li>
+          <h3>Creating arrangements for ensembles</h3>
+          <p class="len small">Workshop. Small or large string groups, all levels</p>
+          <p class="txt">Develop an arrangement of a set of tunes incorporating melody, rhythm, harmony, counterpoint, improvisation and more. We will begin with a focus on the previous two topics of style and rhythm, but expand to develop a performance-ready piece that delves into the inner workings of how to create an arrangement with shape and direction.</p>
+        </li>
+        <li>
+          <h3>Orchestras and classical chamber groups</h3>
+          <p class="len small">Ensemble residency. School, youth and community orchestras; chamber groups</p>
+          <p class="txt">Learn some of Natalie and Brittany&rsquo;s fleshed out arrangements (string quartet and string orchestra works available) and the ins and outs of how to make them come alive through more developed linguistic and rhythmic playing.</p>
+        </li>
+        <li>
+          <h3>School performances</h3>
+          <p class="len small">Lecture/demo. Schools</p>
+        </li>
+        <li>
+          <h3>Composition and arranging</h3>
+          <p class="len small">Lecture/demo. Colleges, conservatories, general audiences</p>
+          <p class="txt">Lecture/demos on our composition/arrangement process.</p>
+        </li>
+      </ul>
+      <p class="fine" style="margin-top:var(--lead)">All of the above can be applied to those with more experience with traditional music, or to a greater variety of levels and musical backgrounds. Focus is on inclusivity: we invite all instruments, all ages, and all levels to engage at whatever their comfort zone allows. We create a safe, non-judgmental and non-competitive place to learn. Focus is on building community through music-making. All workshops are done by ear; written music can be provided at the end on request. <a href="mailto:haasduomgmt@gmail.com?subject=Workshops%3A%20Natalie%20%26%20Brittany%20Haas">Ask about a workshop or residency</a>.</p>
+    </div>
+  </section>
+  <!-- END workshops -->
 
   <!-- BLOCK about. Optional, though every act should have one. The bio is the artist's own, word for word. -->
   <section id="about" aria-labelledby="about-h">

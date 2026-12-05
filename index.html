@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home Team · Brooklyn, New York. We work for the music.</title>
-<meta name="description" content="We work for the music. Home Team handles management, marketing, content, strategy and tour logistics, depending on what each artist needs. Brooklyn, New York.">
+<meta name="description" content="Home Team is Clay Ross&rsquo;s management company in Brooklyn, New York. Management, marketing, content, strategy and tour logistics, depending on what each artist needs.">
 <meta name="theme-color" content="#0F1728">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="icon-small.svg" type="image/svg+xml">
@@ -30,6 +30,9 @@
   --soft:#D9D4C7;     /* labels */
   --sand:#DDCBA2;     /* credentials: the one warm note, the color of the sun on the cloth */
   --blue:#7E92BF;     /* indigo thread for the X rows */
+  --rule:rgba(126,146,191,.28);   /* the hairline between rows, as on the artist pages */
+  --gap:clamp(24px,3.6vw,56px);   /* the one gutter, as on the artist pages */
+  --lead:clamp(28px,4.4vh,46px);  /* from an X row down to whatever it opens, as on the artist pages */
   --serif:"Baskervville","Baskerville","Libre Baskerville","Iowan Old Style","Palatino Linotype",Georgia,serif;
   --sans:"Libre Franklin","Helvetica Neue",Helvetica,Arial,sans-serif;
   --xrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 0 24 12'%3E%3Cpath d='M1 1l10 10M11 1L1 11' fill='none' stroke='%237E92BF' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
@@ -88,7 +91,7 @@ a:focus-visible{outline:2px solid var(--thread);outline-offset:5px;border-radius
 .logo svg{display:block;width:100%;height:auto;overflow:visible}
 .st path,.leg{fill:none;stroke:var(--thread);stroke-width:3.4;stroke-linecap:round}
 .logo .st,.logo #legs{filter:url(#thread)}
-.line,.name,.apap h2,.foot__name,.foot__mail{font-variant-numeric:lining-nums}
+.line,.name,.stop h3,.foot__name,.foot__mail{font-variant-numeric:lining-nums}
 .line{margin:clamp(14px,2.2vh,22px) 0 0;font-family:'Instrument Serif',var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.75rem,min(3.4vw,5vh),2.625rem);line-height:1.15;letter-spacing:.005em;color:var(--soft);text-wrap:balance}
 .label{margin:clamp(26px,4.2vh,44px) 0 0;font-weight:600;font-size:clamp(.7rem,2.9vw,1.3rem);line-height:1.5;letter-spacing:.2em;text-transform:uppercase;color:#F3ECDD;white-space:nowrap}
 @media (max-width:540px){.label{font-size:.9375rem}}
@@ -124,10 +127,50 @@ a:focus-visible{outline:2px solid var(--thread);outline-offset:5px;border-radius
 }
 .roster a:focus-visible{outline-offset:-2px}
 
-.apap{padding:clamp(56px,10vh,120px) 0 clamp(72px,12vh,140px);text-align:center}
-.apap h2{margin:clamp(16px,2.4vh,24px) 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.2vw,3.75rem);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
-.btn{display:inline-block;margin-top:clamp(26px,4vh,40px);padding:17px 30px 17px calc(30px + .2em);border:1px solid var(--thread);font-weight:500;font-size:1rem;line-height:1.2;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background-color .25s ease,color .25s ease}
-.btn:hover,.btn:focus-visible{background:var(--thread);color:var(--ink)}
+/* ---------- where we'll be, and about: the artist pages' own pieces. A label and a row of stitches open each,
+   a hairline parts the rows, small capitals name what a line is, and a link is underlined cream. ---------- */
+.where .eyebrow,.about .eyebrow{margin-bottom:clamp(22px,3vh,32px)}
+.rows{margin:0}
+.rows>div{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 20px}
+.rows dt{padding-top:.3em;font-weight:500;font-size:.8125rem;line-height:1.5;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.rows dd{margin:0;max-width:34em;text-wrap:pretty}
+.rows a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;text-decoration-color:rgba(246,239,228,.5);transition:text-decoration-color .25s ease}
+.rows a:hover,.rows a:focus-visible{text-decoration-color:currentColor}
+@media (min-width:600px){.rows>div{grid-template-columns:8.5rem minmax(0,1fr)}}
+
+/* where we'll be: one row per conference, its name on the left and what happens there on the right */
+.stops{list-style:none;margin:0;padding:0}
+.stop{display:grid;grid-template-columns:minmax(0,1fr);gap:18px var(--gap);padding:clamp(28px,3.4vw,40px) 0}
+.stop:first-child{padding-top:var(--lead)}
+.stop:last-child{padding-bottom:0}
+.stop+.stop{border-top:1px solid var(--rule)}
+.stop h3{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.stop__when{margin:clamp(10px,1.2vw,14px) 0 0;font-weight:500;font-size:clamp(.8125rem,1.05vw,.9375rem);line-height:1.5;letter-spacing:.18em;text-transform:uppercase;color:var(--sand)}
+.stop .rows>div+div{margin-top:.9em}
+@media (min-width:900px){
+  .stop{grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
+  .stop__head{grid-column:span 5}
+  .stop .rows{grid-column:span 7;padding-top:.45em}
+}
+
+/* about: a short letter from the person who runs it, signed, beside a picture of him */
+.about{padding:clamp(64px,11vh,128px) 0 clamp(72px,12vh,140px)}
+.about__in{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(26px,4vh,36px) var(--gap);padding-top:var(--lead)}
+.letter p{margin:0;max-width:31em;font-family:var(--serif);font-size:clamp(1.25rem,1.75vw,1.625rem);line-height:1.42;letter-spacing:-.004em;text-wrap:pretty}
+.letter p+p{margin-top:1em}
+.letter .letter__sig{margin-top:1.05em;font-family:'Instrument Serif',var(--serif);font-style:italic;font-size:clamp(1.75rem,2.5vw,2.25rem);line-height:1.1;letter-spacing:.005em;color:var(--soft)}
+.letter__sig a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s ease,color .25s ease}
+.letter__sig a:hover,.letter__sig a:focus-visible{color:var(--thread);background-size:100% 1px}
+.about__photo{margin:0}
+.about__photo a{display:block}
+.about__photo img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:50% 0%;background:#16233C;box-shadow:0 30px 60px -30px rgba(3,7,16,.85)}
+.about__photo figcaption{margin-top:10px;font-size:.8125rem;line-height:1.4;letter-spacing:.04em;color:var(--soft)}
+@media (min-width:900px){
+  .about__in{grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
+  .letter{grid-column:1/8}
+  .about__photo{grid-column:9/13}
+  .about__photo img{aspect-ratio:4/5;object-position:50% 0%}
+}
 
 .foot{padding:0 0 clamp(40px,7vh,72px)}
 .foot__in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:18px 48px;padding-top:clamp(30px,5vh,48px)}
@@ -135,7 +178,7 @@ a:focus-visible{outline:2px solid var(--thread);outline-offset:5px;border-radius
 .foot__name{display:block;font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2;color:var(--thread)}
 .foot__label{display:block;margin-top:8px;text-wrap:balance;font-weight:500;font-size:.875rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
 .foot__mail{font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2}
-#artists,#apap,#about,#contact{scroll-margin-top:24px}
+#artists,#where,#about,#contact{scroll-margin-top:24px}
 
 @media (max-width:560px){
   .note span+span::before{margin-right:.55em}
@@ -148,7 +191,7 @@ a:focus-visible{outline:2px solid var(--thread);outline-offset:5px;border-radius
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .cloth canvas,.nav a,.name,.btn{transition:none}
+  .cloth canvas,.nav a,.name,.rows a{transition:none}
 }
 </style>
 <!-- Meta pixel: APQ Landing Page dataset 1205783823891350 (same as the APQ presenter campaigns); build audiences with URL contains hometeammgmt.org -->
@@ -167,7 +210,11 @@ fbq('init','1205783823891350');fbq('track','PageView');
 <header class="hero" id="top">
   <div class="cloth" id="cloth" aria-hidden="true"><canvas></canvas></div>
 
-  <p class="note"><span>APAP|NYC 2027</span><span>January 15 to 18</span><a href="#contact"><u>Book a meeting</u></a></p>
+  <!-- BLOCK top note. Two dates end it:
+       after January 18, 2027 take out the first span (APAP|NYC);
+       after January 31, 2027 take out the whole paragraph. -->
+  <p class="note"><span>APAP|NYC</span><span>Folk Alliance, Chicago</span><a href="#where"><u>Meet us in January</u></a></p>
+  <!-- END top note -->
 
   <div class="hero__mid">
     <h1 class="logo">
@@ -204,7 +251,8 @@ fbq('init','1205783823891350');fbq('track','PageView');
     <p class="line">We work for the music.</p>
     <nav class="nav" aria-label="Main">
       <a href="#artists">Artists</a>
-      <a href="#apap">APAP 2027</a>
+      <!-- This link goes when the Where we'll be section goes, after January 31, 2027. -->
+      <a href="#where">Where we&rsquo;ll be</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -244,21 +292,74 @@ fbq('init','1205783823891350');fbq('track','PageView');
     </div>
   </section>
 
-  <section class="apap" id="apap" aria-labelledby="apap-h">
+  <!-- BLOCK where we'll be. One list item per conference. Each has its own end date, below.
+       When the last one is gone, take out this whole section, its link in the menu and the note at the top of the page. -->
+  <section class="where" id="where" aria-labelledby="where-h">
     <div class="wrap">
-      <p class="eyebrow">APAP|NYC 2027</p>
-      <h2 id="apap-h">January&nbsp;15 to&nbsp;18, New&nbsp;York</h2>
-      <a class="btn" href="#contact">Book a meeting</a>
+      <h2 class="eyebrow" id="where-h">Where we&rsquo;ll be</h2>
+      <div class="xrow" aria-hidden="true"></div>
+      <ul class="stops">
+
+        <!-- BLOCK APAP|NYC. Take this list item out after January 18, 2027. -->
+        <li class="stop">
+          <div class="stop__head">
+            <h3>APAP|NYC</h3>
+            <p class="stop__when">New York. January&nbsp;15 to&nbsp;18,&nbsp;2027</p>
+          </div>
+          <dl class="rows">
+            <div><dt>Showcase</dt><dd>Secret Agents, our showcase room: Friday, January&nbsp;15, 6:40 to 11:35&nbsp;PM, in the Morgan Suite at the New York Hilton Midtown. <a href="apap/">See&nbsp;the&nbsp;lineup</a>.</dd></div>
+            <div><dt>Meetings</dt><dd>Clay Ross is at the conference Friday through Monday and can meet any day. On Friday, daytime only. <a href="mailto:clay@hometeammgmt.org?subject=APAP%20meeting">Book&nbsp;a&nbsp;meeting</a>.</dd></div>
+          </dl>
+        </li>
+        <!-- END APAP|NYC -->
+
+        <!-- BLOCK Folk Alliance. Take this list item out after January 31, 2027. -->
+        <li class="stop">
+          <div class="stop__head">
+            <h3>Folk Alliance International</h3>
+            <p class="stop__when">Chicago. Late January&nbsp;2027</p>
+          </div>
+          <dl class="rows">
+            <div><dt>Showcase</dt><dd><a href="apq/">American Patchwork Quartet</a> plays an official showcase on Friday, January&nbsp;29, 9:20 to 9:45&nbsp;PM, in the Waldorf Room (third level) of the Hilton Chicago.</dd></div>
+            <div><dt>Meetings</dt><dd>Clay Ross can meet during the conference, which runs through Sunday, January&nbsp;31. <a href="mailto:clay@hometeammgmt.org?subject=Folk%20Alliance%20meeting">Book&nbsp;a&nbsp;meeting</a>.</dd></div>
+          </dl>
+        </li>
+        <!-- END Folk Alliance -->
+
+      </ul>
     </div>
   </section>
+  <!-- END where we'll be -->
+
+  <!-- BLOCK about. Clay's letter, word for word from about-copy-APPROVED.md (2026-12-04). Change the words only
+       on his say. The picture is the one on the Clay Ross page, cropped here by the stylesheet; take the figure
+       out and the letter still stands on its own. -->
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <h2 class="eyebrow" id="about-h">About</h2>
+      <div class="xrow" aria-hidden="true"></div>
+      <div class="about__in">
+        <div class="letter">
+          <p>For twenty years I&rsquo;ve managed my own groups, from Mozambique and Macedonia to concert halls at home. I&rsquo;ve toured as a cultural ambassador for the U.S. State Department, booked and run my own commercial tours, and worked inside larger teams with outside agents and managers.</p>
+          <p>I kept seeing the same thing: extraordinary music that never found its way to the presenters and audiences who would love it. So I&rsquo;m launching Home Team, to work for a small circle of trusted friends and collaborators I think are exceptional, and to give them the same care I&rsquo;ve given my own work.</p>
+          <p class="letter__sig"><a href="clay/">Clay Ross</a></p>
+        </div>
+        <figure class="about__photo">
+          <a href="clay/"><img src="clay/clay-ross-sully-sullivan.jpg" alt="Clay Ross in a pale blue plaid jacket, leaning on a cream-colored electric guitar" width="1318" height="2000" loading="lazy" decoding="async"></a>
+          <figcaption>Clay Ross. Photo: Sully Sullivan</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <!-- END about -->
 </main>
 
 <footer class="foot">
   <div class="wrap">
     <div class="xrow" aria-hidden="true"></div>
     <div class="foot__in">
-      <p id="about"><span class="foot__name">Home Team</span><span class="foot__label">Brooklyn, New&nbsp;York.</span></p>
-      <p class="foot__mail" id="contact"><a href="mailto:clay@hometeammgmt.org">clay@hometeammgmt.org</a></p>
+      <p><span class="foot__name">Home Team</span><span class="foot__label">Brooklyn, New&nbsp;York.</span></p>
+      <p class="foot__mail" id="contact"><a href="mailto:clay@hometeammgmt.org?subject=Home%20Team">clay@hometeammgmt.org</a></p>
     </div>
   </div>
 </footer>

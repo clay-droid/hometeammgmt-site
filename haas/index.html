@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Natalie &amp; Brittany Haas · Home Team</title>
-<meta name="description" content="Natalie &amp; Brittany Haas, cello and fiddle. Grammy-nominated album North Node. Touring windows, bio, video and booking through Home Team.">
+<meta name="description" content="Natalie &amp; Brittany Haas, cello and fiddle. Grammy-nominated album North Node. Tour dates, touring windows, bio, video and booking through Home Team.">
 <meta property="og:title" content="Natalie &amp; Brittany Haas">
 <meta property="og:description" content="Cello and fiddle. Grammy-nominated album North Node. Booking through Home Team.">
 <meta property="og:image" content="https://hometeammgmt.org/haas/haas-irene-young.jpg">
@@ -145,20 +145,20 @@ h1{margin:clamp(12px,1.8vh,18px) 0 0;font-family:var(--serif);font-weight:400;fo
 /* ---------- tour and availability: one row per date or window, the whole row is the link ---------- */
 .dates{list-style:none;margin:var(--lead) 0 0;padding:0}
 .dates li+li{border-top:1px solid var(--rule)}
-.dates a{display:grid;grid-template-columns:minmax(0,1fr);align-items:baseline;gap:10px var(--gap);padding:clamp(20px,2.7vw,30px) 0;text-decoration:none}
+.dates a,.dates .row{display:grid;grid-template-columns:minmax(0,1fr);align-items:baseline;gap:10px var(--gap);padding:clamp(20px,2.7vw,30px) 0;text-decoration:none}
 .when{font-family:var(--serif);font-size:clamp(1.625rem,3.1vw,2.5rem);line-height:1.12;letter-spacing:-.008em;font-variant-numeric:lining-nums;text-wrap:balance;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .meta{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
 .where{color:var(--sand)}
 .ask{flex:none;padding:6px 0;margin:-6px -.18em -6px 0;background-position:0 calc(100% - 2px)}
 @media (min-width:900px){
-  .dates a{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .dates a,.dates .row{grid-template-columns:repeat(12,minmax(0,1fr))}
   .when{grid-column:span 8}
   .meta{grid-column:span 4}
 }
 @media (hover:hover){.dates a:hover .when{transform:translateX(.22em)}}
 .dates a:focus-visible{outline-offset:-2px}
-.dates li:first-child a{padding-top:0}                 /* the lead above is the first row's space */
-.dates:last-child li:last-child a{padding-bottom:0}    /* a list that ends its section (Tour) adds nothing to the gap below */
+.dates li:first-child a,.dates li:first-child .row{padding-top:0}                 /* the lead above is the first row's space */
+.dates:last-child li:last-child a,.dates:last-child li:last-child .row{padding-bottom:0}    /* a list that ends its section (Tour) adds nothing to the gap below */
 .fine{margin:0;padding-top:clamp(18px,2.6vh,24px);border-top:1px solid var(--rule);color:var(--soft)}
 
 /* ---------- about ---------- */
@@ -329,20 +329,29 @@ fbq('init','1205783823891350');fbq('track','PageView');
   </section>
   <!-- END watch -->
 
-  <!-- BLOCK tour. Optional, and switched off here because this act has no confirmed public dates on the page.
-       For an act with dates, take this block out of its comment and fill each row from the signed contract or the
-       venue's own listing. It goes above Availability. Each row links to tickets.
-
+  <!-- BLOCK tour. Confirmed shows from the Haas Planning sheet (1uTkrzkQNC0YnnUOROS4eYk7z3OlT030QU26OdYUfLds, tab 2027-2028,
+       rows marked "confirmed"), Clay 2026-12-08. No set times (they move). Private house concerts stay off. A row links only
+       to a venue site that was checked live; the rest are plain rows. Drop each date once it is played. -->
   <section id="tour" aria-labelledby="tour-h">
     <div class="wrap">
       <div class="head"><h2 class="eyebrow" id="tour-h">Tour</h2><div class="xrow" aria-hidden="true"></div></div>
       <ul class="dates">
-        <li><a href="TICKET LINK" rel="noopener"><span class="when">MONTH&nbsp;DAY,&nbsp;YEAR</span><span class="meta"><span class="where small">CITY, STATE. VENUE</span><span class="ask small grow">Tickets</span></span></a></li>
+        <li><a href="https://www.celticconnections.com/" rel="noopener"><span class="when">January&nbsp;18,&nbsp;2027</span><span class="meta"><span class="where small">Glasgow, Scotland. Celtic Connections</span><span class="ask small grow">Details</span></span></a></li>
+        <li><a href="https://www.bataclan.fr/" rel="noopener"><span class="when">January&nbsp;20,&nbsp;2027</span><span class="meta"><span class="where small">Paris, France. Le Bataclan, opening for Punch Brothers</span><span class="ask small grow">Details</span></span></a></li>
+        <li><div class="row"><span class="when">February&nbsp;10 to 14,&nbsp;2027</span><span class="meta"><span class="where small">Ghent, Belgium. Fiddlers on the Move</span></span></div></li>
+        <li><div class="row"><span class="when">March&nbsp;12,&nbsp;2027</span><span class="meta"><span class="where small">Kingston, NY. Tempo</span></span></div></li>
+        <li><a href="https://www.caffelena.org/" rel="noopener"><span class="when">March&nbsp;13,&nbsp;2027</span><span class="meta"><span class="where small">Saratoga Springs, NY. Caff&egrave; Lena</span><span class="ask small grow">Details</span></span></a></li>
+        <li><div class="row"><span class="when">March&nbsp;14,&nbsp;2027</span><span class="meta"><span class="where small">Saranac Lake, NY. Lake Flower Landing</span></span></div></li>
+        <li><a href="https://www.mccarter.org/" rel="noopener"><span class="when">March&nbsp;16,&nbsp;2027</span><span class="meta"><span class="where small">Princeton, NJ. McCarter Theatre</span><span class="ask small grow">Details</span></span></a></li>
+        <li><a href="https://grotonhill.org/" rel="noopener"><span class="when">March&nbsp;18,&nbsp;2027</span><span class="meta"><span class="where small">Groton, MA. Groton Hill Music Center</span><span class="ask small grow">Details</span></span></a></li>
+        <li><a href="https://www.barnsofrosehill.org/" rel="noopener"><span class="when">March&nbsp;19,&nbsp;2027</span><span class="meta"><span class="where small">Berryville, VA. Barns of Rose Hill</span><span class="ask small grow">Details</span></span></a></li>
+        <li><div class="row"><span class="when">March&nbsp;21,&nbsp;2027</span><span class="meta"><span class="where small">Harrisburg, PA. St.&nbsp;Stephen&rsquo;s Episcopal Cathedral</span></span></div></li>
+        <li><a href="https://www.fiddlefair.com/" rel="noopener"><span class="when">May&nbsp;8 and 9,&nbsp;2027</span><span class="meta"><span class="where small">Baltimore, Ireland. Baltimore Fiddle Fair</span><span class="ask small grow">Details</span></span></a></li>
+        <li><a href="https://bluegrass.com/telluride" rel="noopener"><span class="when">June&nbsp;18,&nbsp;2027</span><span class="meta"><span class="where small">Telluride, CO. Telluride Bluegrass Festival</span><span class="ask small grow">Details</span></span></a></li>
       </ul>
     </div>
   </section>
-
-  END tour -->
+  <!-- END tour -->
 
   <!-- BLOCK listen. Optional. A Bandcamp album player (album id from the album page source) plus streaming links. -->
   <section id="listen" aria-labelledby="listen-h">
